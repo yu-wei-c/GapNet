@@ -2,78 +2,79 @@
 
 [![BRAPH 2](https://img.shields.io/badge/Bluesky-BRAPH%202-blue?style=social&logo=bluesky&url=https%3A%2F%2Fbraph2software.bsky.social)](https://braph2software.bsky.social)
 [![BRAPH 2](https://img.shields.io/twitter/url?label=BRAPH%202&style=social&url=https%3A%2F%2Ftwitter.com%2Fbraph2software)](https://twitter.com/braph2software)
-[![cite us](https://img.shields.io/badge/DOI-10.1101%2F2025.10.07.680053-blue)](https://doi.org/10.1101/2025.10.07.680053)
+[![cite us](https://img.shields.io/badge/DOI-10.1088%2F2632--2153%2Fac7b69-blue)](https://doi.org/10.1088/2632-2153/ac7b69)
+[![IOPScience](https://img.shields.io/badge/IOPScience-MLST-7a3ef0)](https://iopscience.iop.org/article/10.1088/2632-2153/ac7b69)
 
-# BRAPH 2 DeepBone
+# BRAPH 2 GapNet
 
-**BRAPH 2 DeepBone** provides a *variational autoencoder (VAE)* pipeline for **unsupervised decoding of 3D bone-marrow microenvironments** from deep imaging data.
+**BRAPH 2 GapNet** introduces the **GapNet** training approach for **highly incomplete datasets** in the BRAPH 2 ecosystem.
 
-This repository focuses on the **analysis side only**: the VAE-based “niche decoding” workflow.
+This repository is **not intended to replicate the published results** (those are already provided in the original GapNet repository):
+- Reference implementation and result reproduction: https://github.com/softmatterlab/GapNet
 
-The pipeline implements the deep-learning approach introduced in:
+Instead, this distribution is meant to:
+- provide a clean **BRAPH 2 pipeline** version of the method,
+- make GapNet reusable as a BRAPH 2 building block,
+- and help extend the GapNet concept **beyond classification** (e.g., clustering, representation learning, regression, or other downstream analyses inside BRAPH 2 workflows).
 
-> Chu et al., *Quantitative Multicolored Deep Imaging of Human Bones Reveals a Composite Osteo-Sinusoidal Niche for Mesenchymal Stromal Cells* (bioRxiv, 2025).  
-> DOI: https://doi.org/10.1101/2025.10.07.680053 
+The method is introduced in:
+> Chang et al., *Neural network training with highly incomplete medical datasets*, Machine Learning: Science and Technology (2022).  
+> https://doi.org/10.1088/2632-2153/ac7b69
 
 This distribution reuses the core infrastructure of the standard BRAPH 2 distribution. For a general introduction to BRAPH 2, please refer to the main BRAPH 2 repository and its tutorials.
 
-## What the pipeline does
+## What GapNet does
 
-From multichannel 3D images, the method converts local neighbourhoods around **CXCL12+ stromal cells** into **radial distribution functions** that quantify proximity to key structures (bone, sinusoids, other CXCL12+ cells) within **0–200 μm** (10 μm increments), giving **63 values per cell**. These vectors are embedded into a **2D latent space** using a VAE, enabling unsupervised grouping of cells by microenvironment and “decoding” of representative niche patterns (e.g., an osteo-sinusoidal niche enriched in both bone and sinusoids, prominent in young samples).
+Most neural networks require complete feature vectors. GapNet addresses **missing features** by:
+1. **splitting** the dataset into subsets where specific feature blocks are complete,
+2. training **multiple subnetworks** on those subsets,
+3. and then **combining / fine-tuning** them into a single model using the available complete data.
+
+This makes it practical to train on datasets with severe missingness without relying on heavy imputation.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/3935b157-8e7c-4e4f-8ca3-da31769814c8"
-       alt="DeepBone niche decoding figure"
+  <img src="https://github.com/user-attachments/assets/c9ae9f5d-7173-429d-a8b6-e6e72276250f"
+       alt="GapNet example: 5 subclusters recovered under 50% missingness"
        width="100%">
 </p>
 
-> **Niche decoding via VAE (Figure 7 in Chu et al.)**  
-> A schematic of: (i) constructing per-cell radial functions; (ii) encoding into a 2D latent space; and (iii) decoding selected regions to interpret microenvironments (young vs aged; regions R3/R4/R5). 
+> **Example (GapNet + VAE result)**  
+> This figure shows a real analysis result obtained using **GapNet** together with a **variational autoencoder (VAE)** on a dataset with ~50% missingness.  
+> Each subject has **five scores** (which can be interpreted as, for example, cognitive scores), and the cohort contains **five underlying subgroups** (Groups 1–5).  
+> The **rightmost column** shows the **2D VAE latent space**, where the five subgroups form **five clearly separated sub-clusters**.
 
-## Folder structure
+## BRAPH 2 GapNet pipeline and folder structure
 
-The DeepBone analysis pipeline is organised under:
+Within this repository, the GapNet pipeline is organised under:
 
-- `braph2deepbone/pipelines/VariationalAutoencoder/`
-
-## Model details (as in the paper)
-
-The VAE used in the paper is a compact fully-connected architecture:
-
-- **Input:** 63 features (3 functions × 21 radius points) 
-- **Encoder:** 63 → 16 → LeakyReLU(0.2) → 4 → 2D latent
-- **Decoder:** mirrors the encoder back to 63 outputs
-- **Training objective:** ELBO = reconstruction loss (MSE) + KL divergence(sediment://file_00000000738c722fbfab02dd7c9d7b24)  
+- `braph2gapnet/pipelines/GapNet/`
 
 ## Software requirements
 
-To run **BRAPH 2 DeepBone**, you need:
+To run **BRAPH 2 GapNet**, you need:
 
 ### MATLAB
 - MATLAB (R2022a or later recommended)
 - Toolboxes:
   - **Statistics and Machine Learning Toolbox**
   - **Deep Learning Toolbox**
-  - **Parallel Computing Toolbox** (optional, but useful)
+  - **Parallel Computing Toolbox** (optional)
 
-## Software compilation
+## Software compilation (optional)
 
-The compiled version of this distribution is already included in this repository under the braph2distap folder. However, if you extend the pipelines (for example, by adding new studies or altering the VAE architecture) you may wish to recompile.
-You can recompile DiSTAP using the BRAPH 2 Genesis mechanism. In MATLAB:
+The compiled version of this distribution is already included in this repository under the braph2gapnet folder. If you extend the pipelines, you can recompile using the BRAPH 2 Genesis mechanism:
+
 ```
-% Example – adapt the configuration filename to your setup
-braph2genesis('braph2distap_config.m');
+braph2genesis('braph2gapnet_config.m');
 ```
-This will re-generate the braph2distap folder with the updated elements and GUIs.
-Warning:
-Before recompiling, remove the existing braph2distap folder and take it off the MATLAB path to avoid conflicts. The folder will be recreated after a successful compilation.
+Before recompiling, remove the existing braph2gapnet folder and take it off the MATLAB path to avoid conflicts.
 
 ## Citing
 
-If you use BRAPH 2 DiSTAP in your work, please cite:
+If you use BRAPH 2 GapNet, please cite:
 
-> Chu et al., *Quantitative Multicolored Deep Imaging of Human Bones Reveals a Composite Osteo-Sinusoidal Niche for Mesenchymal Stromal Cells* (bioRxiv, 2025).  
-> DOI: https://doi.org/10.1101/2025.10.07.680053 
+> Chang et al., *Neural network training with highly incomplete medical datasets*, Machine Learning: Science and Technology (2022).  
+> [https://doi.org/10.1088/2632-2153/ac7b69
 
 > Chang et al., *BRAPH 2: a flexible, open-source, reproducible, community-oriented, easy-to-use framework for network analyses in neurosciences* (preprint).
 > [biorXiv:10.1101/2025.04.11.648455](https://doi.org/10.1101/2025.04.11.648455)
