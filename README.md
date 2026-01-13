@@ -72,7 +72,7 @@ Before recompiling, remove the existing braph2gapnet folder and take it off the 
 If you use BRAPH 2 GapNet, please cite:
 
 > Chang et al., *Neural network training with highly incomplete medical datasets*, Machine Learning: Science and Technology (2022).  
-> [https://doi.org/10.1088/2632-2153/ac7b69
+> https://doi.org/10.1088/2632-2153/ac7b69
 
 > Chang et al., *BRAPH 2: a flexible, open-source, reproducible, community-oriented, easy-to-use framework for network analyses in neurosciences* (preprint).
 > [biorXiv:10.1101/2025.04.11.648455](https://doi.org/10.1101/2025.04.11.648455)
