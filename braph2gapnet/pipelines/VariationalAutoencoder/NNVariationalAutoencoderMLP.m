@@ -7,6 +7,41 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 	%  Training minimises the negative ELBO, i.e., a reconstruction term plus a Kullback–Leibler divergence that regularises the approximate posterior towards a standard normal prior N(0, I).
 	%  This subclass uses a multilayer perceptron (MLP) as the encoder/decoder backbone and trains on a neural-network dataset (NNDataset).
 	%
+	% The list of NNVariationalAutoencoderMLP properties is:
+	%  <strong>1</strong> <strong>ELCLASS</strong> 	ELCLASS (constant, string) is the class of the neural-network variational autoencoder (MLP).
+	%  <strong>2</strong> <strong>NAME</strong> 	NAME (constant, string) is the name of the neural-network variational autoencoder (MLP).
+	%  <strong>3</strong> <strong>DESCRIPTION</strong> 	DESCRIPTION (constant, string) is the description of the neural-network variational autoencoder (MLP).
+	%  <strong>4</strong> <strong>TEMPLATE</strong> 	TEMPLATE (parameter, item) is the template of the neural-network variational autoencoder (MLP).
+	%  <strong>5</strong> <strong>ID</strong> 	ID (data, string) is a few-letter code of the neural-network variational autoencoder (MLP).
+	%  <strong>6</strong> <strong>LABEL</strong> 	LABEL (metadata, string) is an extended label of the neural-network variational autoencoder (MLP).
+	%  <strong>7</strong> <strong>NOTES</strong> 	NOTES (metadata, string) are some specific notes of the neural-network variational autoencoder (MLP).
+	%  <strong>8</strong> <strong>TOSTRING</strong> 	TOSTRING (query, string) returns a string that represents the concrete element.
+	%  <strong>9</strong> <strong>D</strong> 	D (data, item) is the dataset used to train the variational autoencoder. Its data-point class DP_CLASS must belong to the compatible set DP_CLASSES.
+	%  <strong>10</strong> <strong>DP_CLASSES</strong> 	DP_CLASSES (parameter, classlist) is the list of compatible data-point classes for this variational autoencoder.
+	%  <strong>11</strong> <strong>EPOCHS</strong> 	EPOCHS (parameter, scalar) is the maximum number of epochs.
+	%  <strong>12</strong> <strong>BATCH</strong> 	BATCH (parameter, scalar) is the size of the mini-batch used for each training iteration.
+	%  <strong>13</strong> <strong>SHUFFLE</strong> 	SHUFFLE (parameter, option) is an option for data shuffling.
+	%  <strong>14</strong> <strong>SOLVER</strong> 	SOLVER (parameter, option) is an option for the solver.
+	%  <strong>15</strong> <strong>MODEL</strong> 	MODEL (result, net) is a trained neural network model with the given dataset.
+	%  <strong>16</strong> <strong>INPUTS</strong> 	INPUTS (query, cell) constructs and returns the input matrix from dataset D by flattening each input to length SIZE_INPUT and stacking column-wise.
+	%  <strong>17</strong> <strong>TARGETS</strong> 	TARGETS (query, stringlist) constructs and returns the targets from dataset D (if applicable).
+	%  <strong>18</strong> <strong>TRAIN</strong> 	TRAIN (query, empty) configures an MLP encoder/decoder and then trains via the superclass to minimise LOSS_FN (negative ELBO) using a mini-batch loop.
+	%  <strong>19</strong> <strong>VERBOSE</strong> 	VERBOSE (gui, logical) is an indicator to display training progress information.
+	%  <strong>20</strong> <strong>PLOT_TRAINING</strong> 	PLOT_TRAINING (metadata, option) determines whether to plot the training progress.
+	%  <strong>21</strong> <strong>PREDICT</strong> 	PREDICT (query, cell) returns the predictions of the trained neural network for a dataset.
+	%  <strong>22</strong> <strong>LEARN_RATE</strong> 	LEARN_RATE (parameter, scalar) is the learning rate for optimisation.
+	%  <strong>23</strong> <strong>NUM_LATENT_REP</strong> 	NUM_LATENT_REP (parameter, scalar) is the number of latent representations (latent dimensions).
+	%  <strong>24</strong> <strong>SIZE_INPUT</strong> 	SIZE_INPUT (parameter, rvector) is the size of the input data once flattened (scalar number of features).
+	%  <strong>25</strong> <strong>ITERATION_DIM</strong> 	ITERATION_DIM (parameter, scalar) is used by minibatchqueue (MBQ) to indicate the concatenation/batch dimension.
+	%  <strong>26</strong> <strong>NUM_MBQ_OUTPUT</strong> 	NUM_MBQ_OUTPUT (parameter, scalar) is the number of outputs produced by the minibatchqueue (MBQ).
+	%  <strong>27</strong> <strong>MINIBATCH_FORMAT_INPUT</strong> 	MINIBATCH_FORMAT_INPUT (query, string) is a dlarray label string for input mini-batches (e.g., "CB"), used by minibatchqueue (MBQ).
+	%  <strong>28</strong> <strong>MINIBATCH_FORMAT_TARGET</strong> 	MINIBATCH_FORMAT_TARGET (query, string) is a dlarray label string for target mini-batches (may be empty), used by minibatchqueue (MBQ).
+	%  <strong>29</strong> <strong>ENCODER</strong> 	ENCODER (data, net) is a learnable encoder network (e.g., a dlnetwork) that outputs μ and log σ² and samples z via reparameterisation.
+	%  <strong>30</strong> <strong>DECODER</strong> 	DECODER (data, net) is a learnable decoder network (e.g., a dlnetwork) that maps latent samples z back to the input space.
+	%  <strong>31</strong> <strong>MBQ</strong> 	MBQ (query, empty) returns a configured minibatchqueue (MBQ) for training on dataset D.
+	%  <strong>32</strong> <strong>LOSS_FN</strong> 	LOSS_FN (query, scalar) returns the scalar training loss (negative ELBO), computed as a reconstruction term plus a Kullback–Leibler divergence that regularises q(z|x) towards N(0, I).
+	%  <strong>33</strong> <strong>NEURONS_PER_LAYER</strong> 	NEURONS_PER_LAYER (parameter, rvector) are the hidden-layer widths for the MLP encoder/decoder (mirrored in the decoder).
+	%
 	% NNVariationalAutoencoderMLP methods (constructor):
 	%  NNVariationalAutoencoderMLP - constructor
 	%
@@ -95,13 +130,13 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 	%
 	% See also NNDataset, NNDatasetSplit, NNVariationalAutoencoder, NNAutoencoder.
 	%
-	% BUILD BRAPH2 BRAPH2.BUILD class_name 1
+	% BUILD BRAPH2 7 class_name 1
 	
 	properties (Constant) % properties
-		NEURONS_PER_LAYER = NNVariationalAutoencoder.getPropNumber() + 1;
+		NEURONS_PER_LAYER = 33; %CET: Computational Efficiency Trick
 		NEURONS_PER_LAYER_TAG = 'NEURONS_PER_LAYER';
-		NEURONS_PER_LAYER_CATEGORY = Category.PARAMETER;
-		NEURONS_PER_LAYER_FORMAT = Format.RVECTOR;
+		NEURONS_PER_LAYER_CATEGORY = 3;
+		NEURONS_PER_LAYER_FORMAT = 12;
 	end
 	methods % constructor
 		function nnvae = NNVariationalAutoencoderMLP(varargin)
@@ -114,6 +149,40 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 			% Multiple properties can be initialized at once identifying
 			%  them with either property numbers (PROP) or tags (TAG).
 			%
+			% The list of NNVariationalAutoencoderMLP properties is:
+			%  <strong>1</strong> <strong>ELCLASS</strong> 	ELCLASS (constant, string) is the class of the neural-network variational autoencoder (MLP).
+			%  <strong>2</strong> <strong>NAME</strong> 	NAME (constant, string) is the name of the neural-network variational autoencoder (MLP).
+			%  <strong>3</strong> <strong>DESCRIPTION</strong> 	DESCRIPTION (constant, string) is the description of the neural-network variational autoencoder (MLP).
+			%  <strong>4</strong> <strong>TEMPLATE</strong> 	TEMPLATE (parameter, item) is the template of the neural-network variational autoencoder (MLP).
+			%  <strong>5</strong> <strong>ID</strong> 	ID (data, string) is a few-letter code of the neural-network variational autoencoder (MLP).
+			%  <strong>6</strong> <strong>LABEL</strong> 	LABEL (metadata, string) is an extended label of the neural-network variational autoencoder (MLP).
+			%  <strong>7</strong> <strong>NOTES</strong> 	NOTES (metadata, string) are some specific notes of the neural-network variational autoencoder (MLP).
+			%  <strong>8</strong> <strong>TOSTRING</strong> 	TOSTRING (query, string) returns a string that represents the concrete element.
+			%  <strong>9</strong> <strong>D</strong> 	D (data, item) is the dataset used to train the variational autoencoder. Its data-point class DP_CLASS must belong to the compatible set DP_CLASSES.
+			%  <strong>10</strong> <strong>DP_CLASSES</strong> 	DP_CLASSES (parameter, classlist) is the list of compatible data-point classes for this variational autoencoder.
+			%  <strong>11</strong> <strong>EPOCHS</strong> 	EPOCHS (parameter, scalar) is the maximum number of epochs.
+			%  <strong>12</strong> <strong>BATCH</strong> 	BATCH (parameter, scalar) is the size of the mini-batch used for each training iteration.
+			%  <strong>13</strong> <strong>SHUFFLE</strong> 	SHUFFLE (parameter, option) is an option for data shuffling.
+			%  <strong>14</strong> <strong>SOLVER</strong> 	SOLVER (parameter, option) is an option for the solver.
+			%  <strong>15</strong> <strong>MODEL</strong> 	MODEL (result, net) is a trained neural network model with the given dataset.
+			%  <strong>16</strong> <strong>INPUTS</strong> 	INPUTS (query, cell) constructs and returns the input matrix from dataset D by flattening each input to length SIZE_INPUT and stacking column-wise.
+			%  <strong>17</strong> <strong>TARGETS</strong> 	TARGETS (query, stringlist) constructs and returns the targets from dataset D (if applicable).
+			%  <strong>18</strong> <strong>TRAIN</strong> 	TRAIN (query, empty) configures an MLP encoder/decoder and then trains via the superclass to minimise LOSS_FN (negative ELBO) using a mini-batch loop.
+			%  <strong>19</strong> <strong>VERBOSE</strong> 	VERBOSE (gui, logical) is an indicator to display training progress information.
+			%  <strong>20</strong> <strong>PLOT_TRAINING</strong> 	PLOT_TRAINING (metadata, option) determines whether to plot the training progress.
+			%  <strong>21</strong> <strong>PREDICT</strong> 	PREDICT (query, cell) returns the predictions of the trained neural network for a dataset.
+			%  <strong>22</strong> <strong>LEARN_RATE</strong> 	LEARN_RATE (parameter, scalar) is the learning rate for optimisation.
+			%  <strong>23</strong> <strong>NUM_LATENT_REP</strong> 	NUM_LATENT_REP (parameter, scalar) is the number of latent representations (latent dimensions).
+			%  <strong>24</strong> <strong>SIZE_INPUT</strong> 	SIZE_INPUT (parameter, rvector) is the size of the input data once flattened (scalar number of features).
+			%  <strong>25</strong> <strong>ITERATION_DIM</strong> 	ITERATION_DIM (parameter, scalar) is used by minibatchqueue (MBQ) to indicate the concatenation/batch dimension.
+			%  <strong>26</strong> <strong>NUM_MBQ_OUTPUT</strong> 	NUM_MBQ_OUTPUT (parameter, scalar) is the number of outputs produced by the minibatchqueue (MBQ).
+			%  <strong>27</strong> <strong>MINIBATCH_FORMAT_INPUT</strong> 	MINIBATCH_FORMAT_INPUT (query, string) is a dlarray label string for input mini-batches (e.g., "CB"), used by minibatchqueue (MBQ).
+			%  <strong>28</strong> <strong>MINIBATCH_FORMAT_TARGET</strong> 	MINIBATCH_FORMAT_TARGET (query, string) is a dlarray label string for target mini-batches (may be empty), used by minibatchqueue (MBQ).
+			%  <strong>29</strong> <strong>ENCODER</strong> 	ENCODER (data, net) is a learnable encoder network (e.g., a dlnetwork) that outputs μ and log σ² and samples z via reparameterisation.
+			%  <strong>30</strong> <strong>DECODER</strong> 	DECODER (data, net) is a learnable decoder network (e.g., a dlnetwork) that maps latent samples z back to the input space.
+			%  <strong>31</strong> <strong>MBQ</strong> 	MBQ (query, empty) returns a configured minibatchqueue (MBQ) for training on dataset D.
+			%  <strong>32</strong> <strong>LOSS_FN</strong> 	LOSS_FN (query, scalar) returns the scalar training loss (negative ELBO), computed as a reconstruction term plus a Kullback–Leibler divergence that regularises q(z|x) towards N(0, I).
+			%  <strong>33</strong> <strong>NEURONS_PER_LAYER</strong> 	NEURONS_PER_LAYER (parameter, rvector) are the hidden-layer widths for the MLP encoder/decoder (mirrored in the decoder).
 			%
 			% See also Category, Format.
 			
@@ -166,7 +235,7 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 			%
 			% See also subclasses.
 			
-			subclass_list = subclasses('NNVariationalAutoencoderMLP', [], [], true);
+			subclass_list = { 'NNVariationalAutoencoderMLP' }; %CET: Computational Efficiency Trick
 		end
 		function prop_list = getProps(category)
 			%GETPROPS returns the property list of a neural-network variational autoencoder with a multilayer perceptron backbone.
@@ -187,52 +256,30 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 			%
 			% See also getPropNumber, Category.
 			
+			%CET: Computational Efficiency Trick
+			
 			if nargin == 0
-				prop_list = [ ...
-					NNVariationalAutoencoder.getProps() ...
-						NNVariationalAutoencoderMLP.NEURONS_PER_LAYER ...
-						];
+				prop_list = [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33];
 				return
 			end
 			
 			switch category
-				case Category.CONSTANT
-					prop_list = [ ...
-						NNVariationalAutoencoder.getProps(Category.CONSTANT) ...
-						];
-				case Category.METADATA
-					prop_list = [ ...
-						NNVariationalAutoencoder.getProps(Category.METADATA) ...
-						];
-				case Category.PARAMETER
-					prop_list = [ ...
-						NNVariationalAutoencoder.getProps(Category.PARAMETER) ...
-						NNVariationalAutoencoderMLP.NEURONS_PER_LAYER ...
-						];
-				case Category.DATA
-					prop_list = [ ...
-						NNVariationalAutoencoder.getProps(Category.DATA) ...
-						];
-				case Category.RESULT
-					prop_list = [
-						NNVariationalAutoencoder.getProps(Category.RESULT) ...
-						];
-				case Category.QUERY
-					prop_list = [ ...
-						NNVariationalAutoencoder.getProps(Category.QUERY) ...
-						];
-				case Category.EVANESCENT
-					prop_list = [ ...
-						NNVariationalAutoencoder.getProps(Category.EVANESCENT) ...
-						];
-				case Category.FIGURE
-					prop_list = [ ...
-						NNVariationalAutoencoder.getProps(Category.FIGURE) ...
-						];
-				case Category.GUI
-					prop_list = [ ...
-						NNVariationalAutoencoder.getProps(Category.GUI) ...
-						];
+				case 1 % Category.CONSTANT
+					prop_list = [1 2 3];
+				case 2 % Category.METADATA
+					prop_list = [6 7 20];
+				case 3 % Category.PARAMETER
+					prop_list = [4 10 11 12 13 14 22 23 24 25 26 33];
+				case 4 % Category.DATA
+					prop_list = [5 9 29 30];
+				case 5 % Category.RESULT
+					prop_list = 15;
+				case 6 % Category.QUERY
+					prop_list = [8 16 17 18 21 27 28 31 32];
+				case 9 % Category.GUI
+					prop_list = 19;
+				otherwise
+					prop_list = [];
 			end
 		end
 		function prop_number = getPropNumber(varargin)
@@ -253,7 +300,31 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 			%
 			% See also getProps, Category.
 			
-			prop_number = numel(NNVariationalAutoencoderMLP.getProps(varargin{:}));
+			%CET: Computational Efficiency Trick
+			
+			if nargin == 0
+				prop_number = 33;
+				return
+			end
+			
+			switch varargin{1} % category = varargin{1}
+				case 1 % Category.CONSTANT
+					prop_number = 3;
+				case 2 % Category.METADATA
+					prop_number = 3;
+				case 3 % Category.PARAMETER
+					prop_number = 12;
+				case 4 % Category.DATA
+					prop_number = 4;
+				case 5 % Category.RESULT
+					prop_number = 1;
+				case 6 % Category.QUERY
+					prop_number = 9;
+				case 9 % Category.GUI
+					prop_number = 1;
+				otherwise
+					prop_number = 0;
+			end
 		end
 		function check_out = existsProp(prop)
 			%EXISTSPROP checks whether property exists in a neural-network variational autoencoder with a multilayer perceptron backbone/error.
@@ -281,14 +352,14 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 			%
 			% See also getProps, existsTag.
 			
-			check = any(prop == NNVariationalAutoencoderMLP.getProps());
+			check = prop >= 1 && prop <= 33 && round(prop) == prop; %CET: Computational Efficiency Trick
 			
 			if nargout == 1
 				check_out = check;
 			elseif ~check
 				error( ...
-					[BRAPH2.STR ':NNVariationalAutoencoderMLP:' BRAPH2.WRONG_INPUT], ...
-					[BRAPH2.STR ':NNVariationalAutoencoderMLP:' BRAPH2.WRONG_INPUT '\n' ...
+					['BRAPH2' ':NNVariationalAutoencoderMLP:' 'WrongInput'], ...
+					['BRAPH2' ':NNVariationalAutoencoderMLP:' 'WrongInput' '\n' ...
 					'The value ' tostring(prop, 100, ' ...') ' is not a valid prop for NNVariationalAutoencoderMLP.'] ...
 					)
 			end
@@ -319,15 +390,14 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 			%
 			% See also getProps, existsTag.
 			
-			nnvariationalautoencodermlp_tag_list = cellfun(@(x) NNVariationalAutoencoderMLP.getPropTag(x), num2cell(NNVariationalAutoencoderMLP.getProps()), 'UniformOutput', false);
-			check = any(strcmp(tag, nnvariationalautoencodermlp_tag_list));
+			check = any(strcmp(tag, { 'ELCLASS'  'NAME'  'DESCRIPTION'  'TEMPLATE'  'ID'  'LABEL'  'NOTES'  'TOSTRING'  'D'  'DP_CLASSES'  'EPOCHS'  'BATCH'  'SHUFFLE'  'SOLVER'  'MODEL'  'INPUTS'  'TARGETS'  'TRAIN'  'VERBOSE'  'PLOT_TRAINING'  'PREDICT'  'LEARN_RATE'  'NUM_LATENT_REP'  'SIZE_INPUT'  'ITERATION_DIM'  'NUM_MBQ_OUTPUT'  'MINIBATCH_FORMAT_INPUT'  'MINIBATCH_FORMAT_TARGET'  'ENCODER'  'DECODER'  'MBQ'  'LOSS_FN'  'NEURONS_PER_LAYER' })); %CET: Computational Efficiency Trick
 			
 			if nargout == 1
 				check_out = check;
 			elseif ~check
 				error( ...
-					[BRAPH2.STR ':NNVariationalAutoencoderMLP:' BRAPH2.WRONG_INPUT], ...
-					[BRAPH2.STR ':NNVariationalAutoencoderMLP:' BRAPH2.WRONG_INPUT '\n' ...
+					['BRAPH2' ':NNVariationalAutoencoderMLP:' 'WrongInput'], ...
+					['BRAPH2' ':NNVariationalAutoencoderMLP:' 'WrongInput' '\n' ...
 					'The value ' tag ' is not a valid tag for NNVariationalAutoencoderMLP.'] ...
 					)
 			end
@@ -353,8 +423,7 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 			%  getPropSettings, getPropDefault, checkProp.
 			
 			if ischar(pointer)
-				nnvariationalautoencodermlp_tag_list = cellfun(@(x) NNVariationalAutoencoderMLP.getPropTag(x), num2cell(NNVariationalAutoencoderMLP.getProps()), 'UniformOutput', false);
-				prop = find(strcmp(pointer, nnvariationalautoencodermlp_tag_list)); % tag = pointer
+				prop = find(strcmp(pointer, { 'ELCLASS'  'NAME'  'DESCRIPTION'  'TEMPLATE'  'ID'  'LABEL'  'NOTES'  'TOSTRING'  'D'  'DP_CLASSES'  'EPOCHS'  'BATCH'  'SHUFFLE'  'SOLVER'  'MODEL'  'INPUTS'  'TARGETS'  'TRAIN'  'VERBOSE'  'PLOT_TRAINING'  'PREDICT'  'LEARN_RATE'  'NUM_LATENT_REP'  'SIZE_INPUT'  'ITERATION_DIM'  'NUM_MBQ_OUTPUT'  'MINIBATCH_FORMAT_INPUT'  'MINIBATCH_FORMAT_TARGET'  'ENCODER'  'DECODER'  'MBQ'  'LOSS_FN'  'NEURONS_PER_LAYER' })); % tag = pointer %CET: Computational Efficiency Trick
 			else % numeric
 				prop = pointer;
 			end
@@ -382,14 +451,9 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 			if ischar(pointer)
 				tag = pointer;
 			else % numeric
-				prop = pointer;
-				
-				switch prop
-					case NNVariationalAutoencoderMLP.NEURONS_PER_LAYER
-						tag = NNVariationalAutoencoderMLP.NEURONS_PER_LAYER_TAG;
-					otherwise
-						tag = getPropTag@NNVariationalAutoencoder(prop);
-				end
+				%CET: Computational Efficiency Trick
+				nnvariationalautoencodermlp_tag_list = { 'ELCLASS'  'NAME'  'DESCRIPTION'  'TEMPLATE'  'ID'  'LABEL'  'NOTES'  'TOSTRING'  'D'  'DP_CLASSES'  'EPOCHS'  'BATCH'  'SHUFFLE'  'SOLVER'  'MODEL'  'INPUTS'  'TARGETS'  'TRAIN'  'VERBOSE'  'PLOT_TRAINING'  'PREDICT'  'LEARN_RATE'  'NUM_LATENT_REP'  'SIZE_INPUT'  'ITERATION_DIM'  'NUM_MBQ_OUTPUT'  'MINIBATCH_FORMAT_INPUT'  'MINIBATCH_FORMAT_TARGET'  'ENCODER'  'DECODER'  'MBQ'  'LOSS_FN'  'NEURONS_PER_LAYER' };
+				tag = nnvariationalautoencodermlp_tag_list{pointer}; % prop = pointer
 			end
 		end
 		function prop_category = getPropCategory(pointer)
@@ -414,12 +478,9 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 			
 			prop = NNVariationalAutoencoderMLP.getPropProp(pointer);
 			
-			switch prop
-				case NNVariationalAutoencoderMLP.NEURONS_PER_LAYER
-					prop_category = NNVariationalAutoencoderMLP.NEURONS_PER_LAYER_CATEGORY;
-				otherwise
-					prop_category = getPropCategory@NNVariationalAutoencoder(prop);
-			end
+			%CET: Computational Efficiency Trick
+			nnvariationalautoencodermlp_category_list = { 1  1  1  3  4  2  2  6  4  3  3  3  3  3  5  6  6  6  9  2  6  3  3  3  3  3  6  6  4  4  6  6  3 };
+			prop_category = nnvariationalautoencodermlp_category_list{prop};
 		end
 		function prop_format = getPropFormat(pointer)
 			%GETPROPFORMAT returns the format of a property.
@@ -443,12 +504,9 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 			
 			prop = NNVariationalAutoencoderMLP.getPropProp(pointer);
 			
-			switch prop
-				case NNVariationalAutoencoderMLP.NEURONS_PER_LAYER
-					prop_format = NNVariationalAutoencoderMLP.NEURONS_PER_LAYER_FORMAT;
-				otherwise
-					prop_format = getPropFormat@NNVariationalAutoencoder(prop);
-			end
+			%CET: Computational Efficiency Trick
+			nnvariationalautoencodermlp_format_list = { 2  2  2  8  2  2  2  2  8  7  11  11  5  5  17  16  16  1  4  5  16  11  11  12  11  11  2  2  17  17  1  11  12 };
+			prop_format = nnvariationalautoencodermlp_format_list{prop};
 		end
 		function prop_description = getPropDescription(pointer)
 			%GETPROPDESCRIPTION returns the description of a property.
@@ -472,44 +530,9 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 			
 			prop = NNVariationalAutoencoderMLP.getPropProp(pointer);
 			
-			switch prop
-				case NNVariationalAutoencoderMLP.NEURONS_PER_LAYER
-					prop_description = 'NEURONS_PER_LAYER (parameter, rvector) are the hidden-layer widths for the MLP encoder/decoder (mirrored in the decoder).';
-				case NNVariationalAutoencoderMLP.ELCLASS
-					prop_description = 'ELCLASS (constant, string) is the class of the neural-network variational autoencoder (MLP).';
-				case NNVariationalAutoencoderMLP.NAME
-					prop_description = 'NAME (constant, string) is the name of the neural-network variational autoencoder (MLP).';
-				case NNVariationalAutoencoderMLP.DESCRIPTION
-					prop_description = 'DESCRIPTION (constant, string) is the description of the neural-network variational autoencoder (MLP).';
-				case NNVariationalAutoencoderMLP.TEMPLATE
-					prop_description = 'TEMPLATE (parameter, item) is the template of the neural-network variational autoencoder (MLP).';
-				case NNVariationalAutoencoderMLP.ID
-					prop_description = 'ID (data, string) is a few-letter code of the neural-network variational autoencoder (MLP).';
-				case NNVariationalAutoencoderMLP.LABEL
-					prop_description = 'LABEL (metadata, string) is an extended label of the neural-network variational autoencoder (MLP).';
-				case NNVariationalAutoencoderMLP.NOTES
-					prop_description = 'NOTES (metadata, string) are some specific notes of the neural-network variational autoencoder (MLP).';
-				case NNVariationalAutoencoderMLP.D
-					prop_description = 'D (data, item) is the dataset used to train the variational autoencoder. Its data-point class DP_CLASS must belong to the compatible set DP_CLASSES.';
-				case NNVariationalAutoencoderMLP.DP_CLASSES
-					prop_description = 'DP_CLASSES (parameter, classlist) is the list of compatible data-point classes for this variational autoencoder.';
-				case NNVariationalAutoencoderMLP.INPUTS
-					prop_description = 'INPUTS (query, cell) constructs and returns the input matrix from dataset D by flattening each input to length SIZE_INPUT and stacking column-wise.';
-				case NNVariationalAutoencoderMLP.TARGETS
-					prop_description = 'TARGETS (query, stringlist) constructs and returns the targets from dataset D (if applicable).';
-				case NNVariationalAutoencoderMLP.SIZE_INPUT
-					prop_description = 'SIZE_INPUT (parameter, rvector) is the size of the input data once flattened (scalar number of features).';
-				case NNVariationalAutoencoderMLP.ITERATION_DIM
-					prop_description = 'ITERATION_DIM (parameter, scalar) is used by minibatchqueue (MBQ) to indicate the concatenation/batch dimension.';
-				case NNVariationalAutoencoderMLP.MINIBATCH_FORMAT_INPUT
-					prop_description = 'MINIBATCH_FORMAT_INPUT (query, string) is a dlarray label string for input mini-batches (e.g., "CB"), used by minibatchqueue (MBQ).';
-				case NNVariationalAutoencoderMLP.MINIBATCH_FORMAT_TARGET
-					prop_description = 'MINIBATCH_FORMAT_TARGET (query, string) is a dlarray label string for target mini-batches (may be empty), used by minibatchqueue (MBQ).';
-				case NNVariationalAutoencoderMLP.TRAIN
-					prop_description = 'TRAIN (query, empty) configures an MLP encoder/decoder and then trains via the superclass to minimise LOSS_FN (negative ELBO) using a mini-batch loop.';
-				otherwise
-					prop_description = getPropDescription@NNVariationalAutoencoder(prop);
-			end
+			%CET: Computational Efficiency Trick
+			nnvariationalautoencodermlp_description_list = { 'ELCLASS (constant, string) is the class of the neural-network variational autoencoder (MLP).'  'NAME (constant, string) is the name of the neural-network variational autoencoder (MLP).'  'DESCRIPTION (constant, string) is the description of the neural-network variational autoencoder (MLP).'  'TEMPLATE (parameter, item) is the template of the neural-network variational autoencoder (MLP).'  'ID (data, string) is a few-letter code of the neural-network variational autoencoder (MLP).'  'LABEL (metadata, string) is an extended label of the neural-network variational autoencoder (MLP).'  'NOTES (metadata, string) are some specific notes of the neural-network variational autoencoder (MLP).'  'TOSTRING (query, string) returns a string that represents the concrete element.'  'D (data, item) is the dataset used to train the variational autoencoder. Its data-point class DP_CLASS must belong to the compatible set DP_CLASSES.'  'DP_CLASSES (parameter, classlist) is the list of compatible data-point classes for this variational autoencoder.'  'EPOCHS (parameter, scalar) is the maximum number of epochs.'  'BATCH (parameter, scalar) is the size of the mini-batch used for each training iteration.'  'SHUFFLE (parameter, option) is an option for data shuffling.'  'SOLVER (parameter, option) is an option for the solver.'  'MODEL (result, net) is a trained neural network model with the given dataset.'  'INPUTS (query, cell) constructs and returns the input matrix from dataset D by flattening each input to length SIZE_INPUT and stacking column-wise.'  'TARGETS (query, stringlist) constructs and returns the targets from dataset D (if applicable).'  'TRAIN (query, empty) configures an MLP encoder/decoder and then trains via the superclass to minimise LOSS_FN (negative ELBO) using a mini-batch loop.'  'VERBOSE (gui, logical) is an indicator to display training progress information.'  'PLOT_TRAINING (metadata, option) determines whether to plot the training progress.'  'PREDICT (query, cell) returns the predictions of the trained neural network for a dataset.'  'LEARN_RATE (parameter, scalar) is the learning rate for optimisation.'  'NUM_LATENT_REP (parameter, scalar) is the number of latent representations (latent dimensions).'  'SIZE_INPUT (parameter, rvector) is the size of the input data once flattened (scalar number of features).'  'ITERATION_DIM (parameter, scalar) is used by minibatchqueue (MBQ) to indicate the concatenation/batch dimension.'  'NUM_MBQ_OUTPUT (parameter, scalar) is the number of outputs produced by the minibatchqueue (MBQ).'  'MINIBATCH_FORMAT_INPUT (query, string) is a dlarray label string for input mini-batches (e.g., "CB"), used by minibatchqueue (MBQ).'  'MINIBATCH_FORMAT_TARGET (query, string) is a dlarray label string for target mini-batches (may be empty), used by minibatchqueue (MBQ).'  'ENCODER (data, net) is a learnable encoder network (e.g., a dlnetwork) that outputs μ and log σ² and samples z via reparameterisation.'  'DECODER (data, net) is a learnable decoder network (e.g., a dlnetwork) that maps latent samples z back to the input space.'  'MBQ (query, empty) returns a configured minibatchqueue (MBQ) for training on dataset D.'  'LOSS_FN (query, scalar) returns the scalar training loss (negative ELBO), computed as a reconstruction term plus a Kullback–Leibler divergence that regularises q(z|x) towards N(0, I).'  'NEURONS_PER_LAYER (parameter, rvector) are the hidden-layer widths for the MLP encoder/decoder (mirrored in the decoder).' };
+			prop_description = nnvariationalautoencodermlp_description_list{prop};
 		end
 		function prop_settings = getPropSettings(pointer)
 			%GETPROPSETTINGS returns the settings of a property.
@@ -533,12 +556,12 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 			
 			prop = NNVariationalAutoencoderMLP.getPropProp(pointer);
 			
-			switch prop
-				case NNVariationalAutoencoderMLP.NEURONS_PER_LAYER
-					prop_settings = Format.getFormatSettings(Format.RVECTOR);
-				case NNVariationalAutoencoderMLP.TEMPLATE
+			switch prop %CET: Computational Efficiency Trick
+				case 33 % NNVariationalAutoencoderMLP.NEURONS_PER_LAYER
+					prop_settings = Format.getFormatSettings(12);
+				case 4 % NNVariationalAutoencoderMLP.TEMPLATE
 					prop_settings = 'NNVariationalAutoencoderMLP';
-				case NNVariationalAutoencoderMLP.D
+				case 9 % NNVariationalAutoencoderMLP.D
 					prop_settings = 'NNDataset';
 				otherwise
 					prop_settings = getPropSettings@NNVariationalAutoencoder(prop);
@@ -566,34 +589,34 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 			
 			prop = NNVariationalAutoencoderMLP.getPropProp(pointer);
 			
-			switch prop
-				case NNVariationalAutoencoderMLP.NEURONS_PER_LAYER
+			switch prop %CET: Computational Efficiency Trick
+				case 33 % NNVariationalAutoencoderMLP.NEURONS_PER_LAYER
 					prop_default = [64 64];
-				case NNVariationalAutoencoderMLP.ELCLASS
+				case 1 % NNVariationalAutoencoderMLP.ELCLASS
 					prop_default = 'NNVariationalAutoencoderMLP';
-				case NNVariationalAutoencoderMLP.NAME
+				case 2 % NNVariationalAutoencoderMLP.NAME
 					prop_default = 'Neural Network Variational Autoencoder (MLP)';
-				case NNVariationalAutoencoderMLP.DESCRIPTION
+				case 3 % NNVariationalAutoencoderMLP.DESCRIPTION
 					prop_default = 'A neural-network variational autoencoder with a multilayer perceptron backbone (NNVariationalAutoencoderMLP) comprises an encoder and a decoder and is trained in an unsupervised manner to maximise the evidence lower bound (ELBO). The encoder outputs the parameters of a Gaussian latent distribution (mean μ and log-variance log σ²); a latent sample z is obtained via the reparameterisation trick and decoded back to the input space. Training minimises the negative ELBO, i.e., a reconstruction term plus a Kullback–Leibler divergence that regularises the approximate posterior towards a standard normal prior N(0, I). This subclass uses a multilayer perceptron (MLP) as the encoder/decoder backbone and trains on a neural-network dataset (NNDataset).';
-				case NNVariationalAutoencoderMLP.TEMPLATE
-					prop_default = Format.getFormatDefault(Format.ITEM, NNVariationalAutoencoderMLP.getPropSettings(prop));
-				case NNVariationalAutoencoderMLP.ID
+				case 4 % NNVariationalAutoencoderMLP.TEMPLATE
+					prop_default = Format.getFormatDefault(8, NNVariationalAutoencoderMLP.getPropSettings(prop));
+				case 5 % NNVariationalAutoencoderMLP.ID
 					prop_default = 'NNVariationalAutoencoderMLP ID';
-				case NNVariationalAutoencoderMLP.LABEL
+				case 6 % NNVariationalAutoencoderMLP.LABEL
 					prop_default = 'NNVariationalAutoencoderMLP label';
-				case NNVariationalAutoencoderMLP.NOTES
+				case 7 % NNVariationalAutoencoderMLP.NOTES
 					prop_default = 'NNVariationalAutoencoderMLP notes';
-				case NNVariationalAutoencoderMLP.D
+				case 9 % NNVariationalAutoencoderMLP.D
 					prop_default = NNDataset('DP_CLASS', 'NNDataPoint');
-				case NNVariationalAutoencoderMLP.DP_CLASSES
+				case 10 % NNVariationalAutoencoderMLP.DP_CLASSES
 					prop_default = {'NNDataPoint' 'NNDataPoint_RamanSpectra' 'NNDataPoint_Image'};
-				case NNVariationalAutoencoderMLP.SIZE_INPUT
+				case 24 % NNVariationalAutoencoderMLP.SIZE_INPUT
 					prop_default = 784;
-				case NNVariationalAutoencoderMLP.ITERATION_DIM
+				case 25 % NNVariationalAutoencoderMLP.ITERATION_DIM
 					prop_default = 2;
-				case NNVariationalAutoencoderMLP.MINIBATCH_FORMAT_INPUT
+				case 27 % NNVariationalAutoencoderMLP.MINIBATCH_FORMAT_INPUT
 					prop_default = 'CB';
-				case NNVariationalAutoencoderMLP.MINIBATCH_FORMAT_TARGET
+				case 28 % NNVariationalAutoencoderMLP.MINIBATCH_FORMAT_TARGET
 					prop_default = '';
 				otherwise
 					prop_default = getPropDefault@NNVariationalAutoencoder(prop);
@@ -640,15 +663,15 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 			% 
 			% NNVAE.CHECKPROP(POINTER, VALUE) throws an error if VALUE is
 			%  NOT an acceptable value for the format of the property POINTER.
-			%  Error id: €BRAPH2.STR€:NNVariationalAutoencoderMLP:€BRAPH2.WRONG_INPUT€
+			%  Error id: BRAPH2:NNVariationalAutoencoderMLP:WrongInput
 			% 
 			% Alternative forms to call this method are (POINTER = PROP or TAG):
 			%  NNVAE.CHECKPROP(POINTER, VALUE) throws error if VALUE has not a valid format for PROP of NNVAE.
-			%   Error id: €BRAPH2.STR€:NNVariationalAutoencoderMLP:€BRAPH2.WRONG_INPUT€
+			%   Error id: BRAPH2:NNVariationalAutoencoderMLP:WrongInput
 			%  Element.CHECKPROP(NNVariationalAutoencoderMLP, PROP, VALUE) throws error if VALUE has not a valid format for PROP of NNVariationalAutoencoderMLP.
-			%   Error id: €BRAPH2.STR€:NNVariationalAutoencoderMLP:€BRAPH2.WRONG_INPUT€
+			%   Error id: BRAPH2:NNVariationalAutoencoderMLP:WrongInput
 			%  NNVAE.CHECKPROP(NNVariationalAutoencoderMLP, PROP, VALUE) throws error if VALUE has not a valid format for PROP of NNVariationalAutoencoderMLP.
-			%   Error id: €BRAPH2.STR€:NNVariationalAutoencoderMLP:€BRAPH2.WRONG_INPUT€]
+			%   Error id: BRAPH2:NNVariationalAutoencoderMLP:WrongInput]
 			% 
 			% Note that the Element.CHECKPROP(NNVAE) and Element.CHECKPROP('NNVariationalAutoencoderMLP')
 			%  are less computationally efficient.
@@ -659,14 +682,14 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 			prop = NNVariationalAutoencoderMLP.getPropProp(pointer);
 			
 			switch prop
-				case NNVariationalAutoencoderMLP.NEURONS_PER_LAYER % __NNVariationalAutoencoderMLP.NEURONS_PER_LAYER__
-					check = Format.checkFormat(Format.RVECTOR, value, NNVariationalAutoencoderMLP.getPropSettings(prop));
-				case NNVariationalAutoencoderMLP.TEMPLATE % __NNVariationalAutoencoderMLP.TEMPLATE__
-					check = Format.checkFormat(Format.ITEM, value, NNVariationalAutoencoderMLP.getPropSettings(prop));
-				case NNVariationalAutoencoderMLP.D % __NNVariationalAutoencoderMLP.D__
-					check = Format.checkFormat(Format.ITEM, value, NNVariationalAutoencoderMLP.getPropSettings(prop));
+				case 33 % NNVariationalAutoencoderMLP.NEURONS_PER_LAYER
+					check = Format.checkFormat(12, value, NNVariationalAutoencoderMLP.getPropSettings(prop));
+				case 4 % NNVariationalAutoencoderMLP.TEMPLATE
+					check = Format.checkFormat(8, value, NNVariationalAutoencoderMLP.getPropSettings(prop));
+				case 9 % NNVariationalAutoencoderMLP.D
+					check = Format.checkFormat(8, value, NNVariationalAutoencoderMLP.getPropSettings(prop));
 				otherwise
-					if prop <= NNVariationalAutoencoder.getPropNumber()
+					if prop <= 32
 						check = checkProp@NNVariationalAutoencoder(prop, value);
 					end
 			end
@@ -675,8 +698,8 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 				prop_check = check;
 			elseif ~check
 				error( ...
-					[BRAPH2.STR ':NNVariationalAutoencoderMLP:' BRAPH2.WRONG_INPUT], ...
-					[BRAPH2.STR ':NNVariationalAutoencoderMLP:' BRAPH2.WRONG_INPUT '\n' ...
+					['BRAPH2' ':NNVariationalAutoencoderMLP:' 'WrongInput'], ...
+					['BRAPH2' ':NNVariationalAutoencoderMLP:' 'WrongInput' '\n' ...
 					'The value ' tostring(value, 100, ' ...') ' is not a valid property ' NNVariationalAutoencoderMLP.getPropTag(prop) ' (' NNVariationalAutoencoderMLP.getFormatTag(NNVariationalAutoencoderMLP.getPropFormat(prop)) ').'] ...
 					)
 			end
@@ -696,7 +719,7 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 			%  checkValue.
 			
 			switch prop
-				case NNVariationalAutoencoderMLP.D % __NNVariationalAutoencoderMLP.D__
+				case 9 % NNVariationalAutoencoderMLP.D
 					if ~isequal(nnvae.get('D').get('DP_DICT').get('LENGTH'), 0)
 					    input_data = cell2mat(nnvae.get('D').get('DP_DICT').get('IT', 1).get('INPUT'));
 					    size_input = size(input_data);
@@ -704,7 +727,7 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 					end
 					
 				otherwise
-					if prop <= NNVariationalAutoencoder.getPropNumber()
+					if prop <= 32
 						postset@NNVariationalAutoencoder(nnvae, prop);
 					end
 			end
@@ -715,19 +738,19 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 			%CALCULATEVALUE calculates the value of a property.
 			%
 			% VALUE = CALCULATEVALUE(EL, PROP) calculates the value of the property
-			%  PROP. It works only with properties with Category.RESULT,
-			%  Category.QUERY, and Category.EVANESCENT. By default this function
+			%  PROP. It works only with properties with 5,
+			%  6, and 7. By default this function
 			%  returns the default value for the prop and should be implemented in the
 			%  subclasses of Element when needed.
 			%
 			% VALUE = CALCULATEVALUE(EL, PROP, VARARGIN) works with properties with
-			%  Category.QUERY.
+			%  6.
 			%
 			% See also getPropDefaultConditioned, conditioning, preset, checkProp,
 			%  postset, postprocessing, checkValue.
 			
 			switch prop
-				case NNVariationalAutoencoderMLP.INPUTS % __NNVariationalAutoencoderMLP.INPUTS__
+				case 16 % NNVariationalAutoencoderMLP.INPUTS
 					% inputs = nn.get('INPUTS', D) returns a cell/matrix of inputs for all data points in dataset D.
 					if isempty(varargin)
 					    value = {};
@@ -743,7 +766,7 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 					    value = reshape(cat(1, flat_cells{:}), s1, []);
 					end
 					
-				case NNVariationalAutoencoderMLP.TARGETS % __NNVariationalAutoencoderMLP.TARGETS__
+				case 17 % NNVariationalAutoencoderMLP.TARGETS
 					% targets = nn.get('TARGETS', D) returns targets for all data points in dataset D (if used).
 					if isempty(varargin)
 					    value = {};
@@ -758,7 +781,7 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 					    value = cat(1, flat_cells{:});
 					end
 					
-				case NNVariationalAutoencoderMLP.TRAIN % __NNVariationalAutoencoderMLP.TRAIN__
+				case 18 % NNVariationalAutoencoderMLP.TRAIN
 					% --- Set up ENCODER ---
 					% Retrieve hyperparameters
 					neurons = nnvae.get('NEURONS_PER_LAYER');
@@ -813,7 +836,7 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 					value = calculateValue@NNVariationalAutoencoder(nnvae, prop);
 					
 				otherwise
-					if prop <= NNVariationalAutoencoder.getPropNumber()
+					if prop <= 32
 						value = calculateValue@NNVariationalAutoencoder(nnvae, prop, varargin{:});
 					else
 						value = calculateValue@Element(nnvae, prop, varargin{:});
@@ -838,11 +861,11 @@ classdef NNVariationalAutoencoderMLP < NNVariationalAutoencoder
 			msg = ['Error while checking ' tostring(nnvae) ' ' nnvae.getPropTag(prop) '.'];
 			
 			switch prop
-				case NNVariationalAutoencoderMLP.D % __NNVariationalAutoencoderMLP.D__
+				case 9 % NNVariationalAutoencoderMLP.D
 					check = ismember(value.get('DP_CLASS'), nnvae.get('DP_CLASSES'));
 					
 				otherwise
-					if prop <= NNVariationalAutoencoder.getPropNumber()
+					if prop <= 32
 						[check, msg] = checkValue@NNVariationalAutoencoder(nnvae, prop, value);
 					end
 			end

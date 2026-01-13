@@ -7,6 +7,20 @@ classdef NNVariationalAutoencoderEvaluator < NNEvaluator
 	% Instances of this class should not be created. Use one of its subclasses instead.
 	% Its subclasses shall be specifically designed to cater to different evaluation cases such as a classification task, a regression task, or a data generation task.
 	%
+	% The list of NNVariationalAutoencoderEvaluator properties is:
+	%  <strong>1</strong> <strong>ELCLASS</strong> 	ELCLASS (constant, string) is the class of the evaluator of the neural network analysis.
+	%  <strong>2</strong> <strong>NAME</strong> 	NAME (constant, string) is the name of the evaluator for the neural network analysis.
+	%  <strong>3</strong> <strong>DESCRIPTION</strong> 	DESCRIPTION (constant, string) is the description of the evaluator for the neural network analysis.
+	%  <strong>4</strong> <strong>TEMPLATE</strong> 	TEMPLATE (parameter, item) is the template of the evaluator for the neural network analysis.
+	%  <strong>5</strong> <strong>ID</strong> 	ID (data, string) is a few-letter code for the evaluator for the neural network analysis.
+	%  <strong>6</strong> <strong>LABEL</strong> 	LABEL (metadata, string) is an extended label of the evaluator for the neural network analysis.
+	%  <strong>7</strong> <strong>NOTES</strong> 	NOTES (metadata, string) are some specific notes about the evaluator for the neural network analysis.
+	%  <strong>8</strong> <strong>TOSTRING</strong> 	TOSTRING (query, string) returns a string that represents the concrete element.
+	%  <strong>9</strong> <strong>NN</strong> 	NN (data, item) contains a trained neural network model.
+	%  <strong>10</strong> <strong>D</strong> 	D (data, item) is the dataset to evaluate the neural network model.
+	%  <strong>11</strong> <strong>PLOT_LATENT_REPRESENTATIONS</strong> 	PLOT_LATENT_REPRESENTATIONS (query, empty) is to plot latetn representations.
+	%  <strong>12</strong> <strong>PREDICT_ENCODER</strong> 	PREDICT_ENCODER (query, cell) returns the predictions of an encoder.
+	%
 	% NNVariationalAutoencoderEvaluator methods (constructor):
 	%  NNVariationalAutoencoderEvaluator - constructor
 	%
@@ -95,18 +109,18 @@ classdef NNVariationalAutoencoderEvaluator < NNEvaluator
 	%
 	% See also NNDataPoint, NNDataset, NNBase.
 	%
-	% BUILD BRAPH2 BRAPH2.BUILD class_name 1
+	% BUILD BRAPH2 7 class_name 1
 	
 	properties (Constant) % properties
-		PLOT_LATENT_REPRESENTATIONS = NNEvaluator.getPropNumber() + 1;
+		PLOT_LATENT_REPRESENTATIONS = 11; %CET: Computational Efficiency Trick
 		PLOT_LATENT_REPRESENTATIONS_TAG = 'PLOT_LATENT_REPRESENTATIONS';
-		PLOT_LATENT_REPRESENTATIONS_CATEGORY = Category.QUERY;
-		PLOT_LATENT_REPRESENTATIONS_FORMAT = Format.EMPTY;
+		PLOT_LATENT_REPRESENTATIONS_CATEGORY = 6;
+		PLOT_LATENT_REPRESENTATIONS_FORMAT = 1;
 		
-		PREDICT_ENCODER = NNEvaluator.getPropNumber() + 2;
+		PREDICT_ENCODER = 12; %CET: Computational Efficiency Trick
 		PREDICT_ENCODER_TAG = 'PREDICT_ENCODER';
-		PREDICT_ENCODER_CATEGORY = Category.QUERY;
-		PREDICT_ENCODER_FORMAT = Format.CELL;
+		PREDICT_ENCODER_CATEGORY = 6;
+		PREDICT_ENCODER_FORMAT = 16;
 	end
 	methods % constructor
 		function nne = NNVariationalAutoencoderEvaluator(varargin)
@@ -119,6 +133,19 @@ classdef NNVariationalAutoencoderEvaluator < NNEvaluator
 			% Multiple properties can be initialized at once identifying
 			%  them with either property numbers (PROP) or tags (TAG).
 			%
+			% The list of NNVariationalAutoencoderEvaluator properties is:
+			%  <strong>1</strong> <strong>ELCLASS</strong> 	ELCLASS (constant, string) is the class of the evaluator of the neural network analysis.
+			%  <strong>2</strong> <strong>NAME</strong> 	NAME (constant, string) is the name of the evaluator for the neural network analysis.
+			%  <strong>3</strong> <strong>DESCRIPTION</strong> 	DESCRIPTION (constant, string) is the description of the evaluator for the neural network analysis.
+			%  <strong>4</strong> <strong>TEMPLATE</strong> 	TEMPLATE (parameter, item) is the template of the evaluator for the neural network analysis.
+			%  <strong>5</strong> <strong>ID</strong> 	ID (data, string) is a few-letter code for the evaluator for the neural network analysis.
+			%  <strong>6</strong> <strong>LABEL</strong> 	LABEL (metadata, string) is an extended label of the evaluator for the neural network analysis.
+			%  <strong>7</strong> <strong>NOTES</strong> 	NOTES (metadata, string) are some specific notes about the evaluator for the neural network analysis.
+			%  <strong>8</strong> <strong>TOSTRING</strong> 	TOSTRING (query, string) returns a string that represents the concrete element.
+			%  <strong>9</strong> <strong>NN</strong> 	NN (data, item) contains a trained neural network model.
+			%  <strong>10</strong> <strong>D</strong> 	D (data, item) is the dataset to evaluate the neural network model.
+			%  <strong>11</strong> <strong>PLOT_LATENT_REPRESENTATIONS</strong> 	PLOT_LATENT_REPRESENTATIONS (query, empty) is to plot latetn representations.
+			%  <strong>12</strong> <strong>PREDICT_ENCODER</strong> 	PREDICT_ENCODER (query, cell) returns the predictions of an encoder.
 			%
 			% See also Category, Format.
 			
@@ -171,7 +198,7 @@ classdef NNVariationalAutoencoderEvaluator < NNEvaluator
 			%
 			% See also subclasses.
 			
-			subclass_list = subclasses('NNVariationalAutoencoderEvaluator', [], [], true);
+			subclass_list = { 'NNVariationalAutoencoderEvaluator'  'NNVariationalAutoencoderEvaluator_Image' }; %CET: Computational Efficiency Trick
 		end
 		function prop_list = getProps(category)
 			%GETPROPS returns the property list of neural network evaluator.
@@ -192,54 +219,26 @@ classdef NNVariationalAutoencoderEvaluator < NNEvaluator
 			%
 			% See also getPropNumber, Category.
 			
+			%CET: Computational Efficiency Trick
+			
 			if nargin == 0
-				prop_list = [ ...
-					NNEvaluator.getProps() ...
-						NNVariationalAutoencoderEvaluator.PLOT_LATENT_REPRESENTATIONS ...
-						NNVariationalAutoencoderEvaluator.PREDICT_ENCODER ...
-						];
+				prop_list = [1 2 3 4 5 6 7 8 9 10 11 12];
 				return
 			end
 			
 			switch category
-				case Category.CONSTANT
-					prop_list = [ ...
-						NNEvaluator.getProps(Category.CONSTANT) ...
-						];
-				case Category.METADATA
-					prop_list = [ ...
-						NNEvaluator.getProps(Category.METADATA) ...
-						];
-				case Category.PARAMETER
-					prop_list = [ ...
-						NNEvaluator.getProps(Category.PARAMETER) ...
-						];
-				case Category.DATA
-					prop_list = [ ...
-						NNEvaluator.getProps(Category.DATA) ...
-						];
-				case Category.RESULT
-					prop_list = [
-						NNEvaluator.getProps(Category.RESULT) ...
-						];
-				case Category.QUERY
-					prop_list = [ ...
-						NNEvaluator.getProps(Category.QUERY) ...
-						NNVariationalAutoencoderEvaluator.PLOT_LATENT_REPRESENTATIONS ...
-						NNVariationalAutoencoderEvaluator.PREDICT_ENCODER ...
-						];
-				case Category.EVANESCENT
-					prop_list = [ ...
-						NNEvaluator.getProps(Category.EVANESCENT) ...
-						];
-				case Category.FIGURE
-					prop_list = [ ...
-						NNEvaluator.getProps(Category.FIGURE) ...
-						];
-				case Category.GUI
-					prop_list = [ ...
-						NNEvaluator.getProps(Category.GUI) ...
-						];
+				case 1 % Category.CONSTANT
+					prop_list = [1 2 3];
+				case 2 % Category.METADATA
+					prop_list = [6 7];
+				case 3 % Category.PARAMETER
+					prop_list = 4;
+				case 4 % Category.DATA
+					prop_list = [5 9 10];
+				case 6 % Category.QUERY
+					prop_list = [8 11 12];
+				otherwise
+					prop_list = [];
 			end
 		end
 		function prop_number = getPropNumber(varargin)
@@ -260,7 +259,27 @@ classdef NNVariationalAutoencoderEvaluator < NNEvaluator
 			%
 			% See also getProps, Category.
 			
-			prop_number = numel(NNVariationalAutoencoderEvaluator.getProps(varargin{:}));
+			%CET: Computational Efficiency Trick
+			
+			if nargin == 0
+				prop_number = 12;
+				return
+			end
+			
+			switch varargin{1} % category = varargin{1}
+				case 1 % Category.CONSTANT
+					prop_number = 3;
+				case 2 % Category.METADATA
+					prop_number = 2;
+				case 3 % Category.PARAMETER
+					prop_number = 1;
+				case 4 % Category.DATA
+					prop_number = 3;
+				case 6 % Category.QUERY
+					prop_number = 3;
+				otherwise
+					prop_number = 0;
+			end
 		end
 		function check_out = existsProp(prop)
 			%EXISTSPROP checks whether property exists in neural network evaluator/error.
@@ -288,14 +307,14 @@ classdef NNVariationalAutoencoderEvaluator < NNEvaluator
 			%
 			% See also getProps, existsTag.
 			
-			check = any(prop == NNVariationalAutoencoderEvaluator.getProps());
+			check = prop >= 1 && prop <= 12 && round(prop) == prop; %CET: Computational Efficiency Trick
 			
 			if nargout == 1
 				check_out = check;
 			elseif ~check
 				error( ...
-					[BRAPH2.STR ':NNVariationalAutoencoderEvaluator:' BRAPH2.WRONG_INPUT], ...
-					[BRAPH2.STR ':NNVariationalAutoencoderEvaluator:' BRAPH2.WRONG_INPUT '\n' ...
+					['BRAPH2' ':NNVariationalAutoencoderEvaluator:' 'WrongInput'], ...
+					['BRAPH2' ':NNVariationalAutoencoderEvaluator:' 'WrongInput' '\n' ...
 					'The value ' tostring(prop, 100, ' ...') ' is not a valid prop for NNVariationalAutoencoderEvaluator.'] ...
 					)
 			end
@@ -326,15 +345,14 @@ classdef NNVariationalAutoencoderEvaluator < NNEvaluator
 			%
 			% See also getProps, existsTag.
 			
-			nnvariationalautoencoderevaluator_tag_list = cellfun(@(x) NNVariationalAutoencoderEvaluator.getPropTag(x), num2cell(NNVariationalAutoencoderEvaluator.getProps()), 'UniformOutput', false);
-			check = any(strcmp(tag, nnvariationalautoencoderevaluator_tag_list));
+			check = any(strcmp(tag, { 'ELCLASS'  'NAME'  'DESCRIPTION'  'TEMPLATE'  'ID'  'LABEL'  'NOTES'  'TOSTRING'  'NN'  'D'  'PLOT_LATENT_REPRESENTATIONS'  'PREDICT_ENCODER' })); %CET: Computational Efficiency Trick
 			
 			if nargout == 1
 				check_out = check;
 			elseif ~check
 				error( ...
-					[BRAPH2.STR ':NNVariationalAutoencoderEvaluator:' BRAPH2.WRONG_INPUT], ...
-					[BRAPH2.STR ':NNVariationalAutoencoderEvaluator:' BRAPH2.WRONG_INPUT '\n' ...
+					['BRAPH2' ':NNVariationalAutoencoderEvaluator:' 'WrongInput'], ...
+					['BRAPH2' ':NNVariationalAutoencoderEvaluator:' 'WrongInput' '\n' ...
 					'The value ' tag ' is not a valid tag for NNVariationalAutoencoderEvaluator.'] ...
 					)
 			end
@@ -360,8 +378,7 @@ classdef NNVariationalAutoencoderEvaluator < NNEvaluator
 			%  getPropSettings, getPropDefault, checkProp.
 			
 			if ischar(pointer)
-				nnvariationalautoencoderevaluator_tag_list = cellfun(@(x) NNVariationalAutoencoderEvaluator.getPropTag(x), num2cell(NNVariationalAutoencoderEvaluator.getProps()), 'UniformOutput', false);
-				prop = find(strcmp(pointer, nnvariationalautoencoderevaluator_tag_list)); % tag = pointer
+				prop = find(strcmp(pointer, { 'ELCLASS'  'NAME'  'DESCRIPTION'  'TEMPLATE'  'ID'  'LABEL'  'NOTES'  'TOSTRING'  'NN'  'D'  'PLOT_LATENT_REPRESENTATIONS'  'PREDICT_ENCODER' })); % tag = pointer %CET: Computational Efficiency Trick
 			else % numeric
 				prop = pointer;
 			end
@@ -389,16 +406,9 @@ classdef NNVariationalAutoencoderEvaluator < NNEvaluator
 			if ischar(pointer)
 				tag = pointer;
 			else % numeric
-				prop = pointer;
-				
-				switch prop
-					case NNVariationalAutoencoderEvaluator.PLOT_LATENT_REPRESENTATIONS
-						tag = NNVariationalAutoencoderEvaluator.PLOT_LATENT_REPRESENTATIONS_TAG;
-					case NNVariationalAutoencoderEvaluator.PREDICT_ENCODER
-						tag = NNVariationalAutoencoderEvaluator.PREDICT_ENCODER_TAG;
-					otherwise
-						tag = getPropTag@NNEvaluator(prop);
-				end
+				%CET: Computational Efficiency Trick
+				nnvariationalautoencoderevaluator_tag_list = { 'ELCLASS'  'NAME'  'DESCRIPTION'  'TEMPLATE'  'ID'  'LABEL'  'NOTES'  'TOSTRING'  'NN'  'D'  'PLOT_LATENT_REPRESENTATIONS'  'PREDICT_ENCODER' };
+				tag = nnvariationalautoencoderevaluator_tag_list{pointer}; % prop = pointer
 			end
 		end
 		function prop_category = getPropCategory(pointer)
@@ -423,14 +433,9 @@ classdef NNVariationalAutoencoderEvaluator < NNEvaluator
 			
 			prop = NNVariationalAutoencoderEvaluator.getPropProp(pointer);
 			
-			switch prop
-				case NNVariationalAutoencoderEvaluator.PLOT_LATENT_REPRESENTATIONS
-					prop_category = NNVariationalAutoencoderEvaluator.PLOT_LATENT_REPRESENTATIONS_CATEGORY;
-				case NNVariationalAutoencoderEvaluator.PREDICT_ENCODER
-					prop_category = NNVariationalAutoencoderEvaluator.PREDICT_ENCODER_CATEGORY;
-				otherwise
-					prop_category = getPropCategory@NNEvaluator(prop);
-			end
+			%CET: Computational Efficiency Trick
+			nnvariationalautoencoderevaluator_category_list = { 1  1  1  3  4  2  2  6  4  4  6  6 };
+			prop_category = nnvariationalautoencoderevaluator_category_list{prop};
 		end
 		function prop_format = getPropFormat(pointer)
 			%GETPROPFORMAT returns the format of a property.
@@ -454,14 +459,9 @@ classdef NNVariationalAutoencoderEvaluator < NNEvaluator
 			
 			prop = NNVariationalAutoencoderEvaluator.getPropProp(pointer);
 			
-			switch prop
-				case NNVariationalAutoencoderEvaluator.PLOT_LATENT_REPRESENTATIONS
-					prop_format = NNVariationalAutoencoderEvaluator.PLOT_LATENT_REPRESENTATIONS_FORMAT;
-				case NNVariationalAutoencoderEvaluator.PREDICT_ENCODER
-					prop_format = NNVariationalAutoencoderEvaluator.PREDICT_ENCODER_FORMAT;
-				otherwise
-					prop_format = getPropFormat@NNEvaluator(prop);
-			end
+			%CET: Computational Efficiency Trick
+			nnvariationalautoencoderevaluator_format_list = { 2  2  2  8  2  2  2  2  8  8  1  16 };
+			prop_format = nnvariationalautoencoderevaluator_format_list{prop};
 		end
 		function prop_description = getPropDescription(pointer)
 			%GETPROPDESCRIPTION returns the description of a property.
@@ -485,28 +485,9 @@ classdef NNVariationalAutoencoderEvaluator < NNEvaluator
 			
 			prop = NNVariationalAutoencoderEvaluator.getPropProp(pointer);
 			
-			switch prop
-				case NNVariationalAutoencoderEvaluator.PLOT_LATENT_REPRESENTATIONS
-					prop_description = 'PLOT_LATENT_REPRESENTATIONS (query, empty) is to plot latetn representations.';
-				case NNVariationalAutoencoderEvaluator.PREDICT_ENCODER
-					prop_description = 'PREDICT_ENCODER (query, cell) returns the predictions of an encoder.';
-				case NNVariationalAutoencoderEvaluator.ELCLASS
-					prop_description = 'ELCLASS (constant, string) is the class of the evaluator of the neural network analysis.';
-				case NNVariationalAutoencoderEvaluator.NAME
-					prop_description = 'NAME (constant, string) is the name of the evaluator for the neural network analysis.';
-				case NNVariationalAutoencoderEvaluator.DESCRIPTION
-					prop_description = 'DESCRIPTION (constant, string) is the description of the evaluator for the neural network analysis.';
-				case NNVariationalAutoencoderEvaluator.TEMPLATE
-					prop_description = 'TEMPLATE (parameter, item) is the template of the evaluator for the neural network analysis.';
-				case NNVariationalAutoencoderEvaluator.ID
-					prop_description = 'ID (data, string) is a few-letter code for the evaluator for the neural network analysis.';
-				case NNVariationalAutoencoderEvaluator.LABEL
-					prop_description = 'LABEL (metadata, string) is an extended label of the evaluator for the neural network analysis.';
-				case NNVariationalAutoencoderEvaluator.NOTES
-					prop_description = 'NOTES (metadata, string) are some specific notes about the evaluator for the neural network analysis.';
-				otherwise
-					prop_description = getPropDescription@NNEvaluator(prop);
-			end
+			%CET: Computational Efficiency Trick
+			nnvariationalautoencoderevaluator_description_list = { 'ELCLASS (constant, string) is the class of the evaluator of the neural network analysis.'  'NAME (constant, string) is the name of the evaluator for the neural network analysis.'  'DESCRIPTION (constant, string) is the description of the evaluator for the neural network analysis.'  'TEMPLATE (parameter, item) is the template of the evaluator for the neural network analysis.'  'ID (data, string) is a few-letter code for the evaluator for the neural network analysis.'  'LABEL (metadata, string) is an extended label of the evaluator for the neural network analysis.'  'NOTES (metadata, string) are some specific notes about the evaluator for the neural network analysis.'  'TOSTRING (query, string) returns a string that represents the concrete element.'  'NN (data, item) contains a trained neural network model.'  'D (data, item) is the dataset to evaluate the neural network model.'  'PLOT_LATENT_REPRESENTATIONS (query, empty) is to plot latetn representations.'  'PREDICT_ENCODER (query, cell) returns the predictions of an encoder.' };
+			prop_description = nnvariationalautoencoderevaluator_description_list{prop};
 		end
 		function prop_settings = getPropSettings(pointer)
 			%GETPROPSETTINGS returns the settings of a property.
@@ -530,12 +511,12 @@ classdef NNVariationalAutoencoderEvaluator < NNEvaluator
 			
 			prop = NNVariationalAutoencoderEvaluator.getPropProp(pointer);
 			
-			switch prop
-				case NNVariationalAutoencoderEvaluator.PLOT_LATENT_REPRESENTATIONS
-					prop_settings = Format.getFormatSettings(Format.EMPTY);
-				case NNVariationalAutoencoderEvaluator.PREDICT_ENCODER
-					prop_settings = Format.getFormatSettings(Format.CELL);
-				case NNVariationalAutoencoderEvaluator.TEMPLATE
+			switch prop %CET: Computational Efficiency Trick
+				case 11 % NNVariationalAutoencoderEvaluator.PLOT_LATENT_REPRESENTATIONS
+					prop_settings = Format.getFormatSettings(1);
+				case 12 % NNVariationalAutoencoderEvaluator.PREDICT_ENCODER
+					prop_settings = Format.getFormatSettings(16);
+				case 4 % NNVariationalAutoencoderEvaluator.TEMPLATE
 					prop_settings = 'NNVariationalAutoencoderEvaluator';
 				otherwise
 					prop_settings = getPropSettings@NNEvaluator(prop);
@@ -563,24 +544,24 @@ classdef NNVariationalAutoencoderEvaluator < NNEvaluator
 			
 			prop = NNVariationalAutoencoderEvaluator.getPropProp(pointer);
 			
-			switch prop
-				case NNVariationalAutoencoderEvaluator.PLOT_LATENT_REPRESENTATIONS
-					prop_default = Format.getFormatDefault(Format.EMPTY, NNVariationalAutoencoderEvaluator.getPropSettings(prop));
-				case NNVariationalAutoencoderEvaluator.PREDICT_ENCODER
-					prop_default = Format.getFormatDefault(Format.CELL, NNVariationalAutoencoderEvaluator.getPropSettings(prop));
-				case NNVariationalAutoencoderEvaluator.ELCLASS
+			switch prop %CET: Computational Efficiency Trick
+				case 11 % NNVariationalAutoencoderEvaluator.PLOT_LATENT_REPRESENTATIONS
+					prop_default = Format.getFormatDefault(1, NNVariationalAutoencoderEvaluator.getPropSettings(prop));
+				case 12 % NNVariationalAutoencoderEvaluator.PREDICT_ENCODER
+					prop_default = Format.getFormatDefault(16, NNVariationalAutoencoderEvaluator.getPropSettings(prop));
+				case 1 % NNVariationalAutoencoderEvaluator.ELCLASS
 					prop_default = 'NNVariationalAutoencoderEvaluator';
-				case NNVariationalAutoencoderEvaluator.NAME
+				case 2 % NNVariationalAutoencoderEvaluator.NAME
 					prop_default = 'Neural Network Evaluator';
-				case NNVariationalAutoencoderEvaluator.DESCRIPTION
+				case 3 % NNVariationalAutoencoderEvaluator.DESCRIPTION
 					prop_default = 'A neural network evaluator (NNEvaluator) evaluates the performance of a neural network model with a specific dataset. Instances of this class should not be created. Use one of its subclasses instead. Its subclasses shall be specifically designed to cater to different evaluation cases such as a classification task, a regression task, or a data generation task.';
-				case NNVariationalAutoencoderEvaluator.TEMPLATE
-					prop_default = Format.getFormatDefault(Format.ITEM, NNVariationalAutoencoderEvaluator.getPropSettings(prop));
-				case NNVariationalAutoencoderEvaluator.ID
+				case 4 % NNVariationalAutoencoderEvaluator.TEMPLATE
+					prop_default = Format.getFormatDefault(8, NNVariationalAutoencoderEvaluator.getPropSettings(prop));
+				case 5 % NNVariationalAutoencoderEvaluator.ID
 					prop_default = 'NNEvaluator ID';
-				case NNVariationalAutoencoderEvaluator.LABEL
+				case 6 % NNVariationalAutoencoderEvaluator.LABEL
 					prop_default = 'NNEvaluator label';
-				case NNVariationalAutoencoderEvaluator.NOTES
+				case 7 % NNVariationalAutoencoderEvaluator.NOTES
 					prop_default = 'NNEvaluator notes';
 				otherwise
 					prop_default = getPropDefault@NNEvaluator(prop);
@@ -627,15 +608,15 @@ classdef NNVariationalAutoencoderEvaluator < NNEvaluator
 			% 
 			% NNE.CHECKPROP(POINTER, VALUE) throws an error if VALUE is
 			%  NOT an acceptable value for the format of the property POINTER.
-			%  Error id: €BRAPH2.STR€:NNVariationalAutoencoderEvaluator:€BRAPH2.WRONG_INPUT€
+			%  Error id: BRAPH2:NNVariationalAutoencoderEvaluator:WrongInput
 			% 
 			% Alternative forms to call this method are (POINTER = PROP or TAG):
 			%  NNE.CHECKPROP(POINTER, VALUE) throws error if VALUE has not a valid format for PROP of NNE.
-			%   Error id: €BRAPH2.STR€:NNVariationalAutoencoderEvaluator:€BRAPH2.WRONG_INPUT€
+			%   Error id: BRAPH2:NNVariationalAutoencoderEvaluator:WrongInput
 			%  Element.CHECKPROP(NNVariationalAutoencoderEvaluator, PROP, VALUE) throws error if VALUE has not a valid format for PROP of NNVariationalAutoencoderEvaluator.
-			%   Error id: €BRAPH2.STR€:NNVariationalAutoencoderEvaluator:€BRAPH2.WRONG_INPUT€
+			%   Error id: BRAPH2:NNVariationalAutoencoderEvaluator:WrongInput
 			%  NNE.CHECKPROP(NNVariationalAutoencoderEvaluator, PROP, VALUE) throws error if VALUE has not a valid format for PROP of NNVariationalAutoencoderEvaluator.
-			%   Error id: €BRAPH2.STR€:NNVariationalAutoencoderEvaluator:€BRAPH2.WRONG_INPUT€]
+			%   Error id: BRAPH2:NNVariationalAutoencoderEvaluator:WrongInput]
 			% 
 			% Note that the Element.CHECKPROP(NNE) and Element.CHECKPROP('NNVariationalAutoencoderEvaluator')
 			%  are less computationally efficient.
@@ -646,14 +627,14 @@ classdef NNVariationalAutoencoderEvaluator < NNEvaluator
 			prop = NNVariationalAutoencoderEvaluator.getPropProp(pointer);
 			
 			switch prop
-				case NNVariationalAutoencoderEvaluator.PLOT_LATENT_REPRESENTATIONS % __NNVariationalAutoencoderEvaluator.PLOT_LATENT_REPRESENTATIONS__
-					check = Format.checkFormat(Format.EMPTY, value, NNVariationalAutoencoderEvaluator.getPropSettings(prop));
-				case NNVariationalAutoencoderEvaluator.PREDICT_ENCODER % __NNVariationalAutoencoderEvaluator.PREDICT_ENCODER__
-					check = Format.checkFormat(Format.CELL, value, NNVariationalAutoencoderEvaluator.getPropSettings(prop));
-				case NNVariationalAutoencoderEvaluator.TEMPLATE % __NNVariationalAutoencoderEvaluator.TEMPLATE__
-					check = Format.checkFormat(Format.ITEM, value, NNVariationalAutoencoderEvaluator.getPropSettings(prop));
+				case 11 % NNVariationalAutoencoderEvaluator.PLOT_LATENT_REPRESENTATIONS
+					check = Format.checkFormat(1, value, NNVariationalAutoencoderEvaluator.getPropSettings(prop));
+				case 12 % NNVariationalAutoencoderEvaluator.PREDICT_ENCODER
+					check = Format.checkFormat(16, value, NNVariationalAutoencoderEvaluator.getPropSettings(prop));
+				case 4 % NNVariationalAutoencoderEvaluator.TEMPLATE
+					check = Format.checkFormat(8, value, NNVariationalAutoencoderEvaluator.getPropSettings(prop));
 				otherwise
-					if prop <= NNEvaluator.getPropNumber()
+					if prop <= 10
 						check = checkProp@NNEvaluator(prop, value);
 					end
 			end
@@ -662,8 +643,8 @@ classdef NNVariationalAutoencoderEvaluator < NNEvaluator
 				prop_check = check;
 			elseif ~check
 				error( ...
-					[BRAPH2.STR ':NNVariationalAutoencoderEvaluator:' BRAPH2.WRONG_INPUT], ...
-					[BRAPH2.STR ':NNVariationalAutoencoderEvaluator:' BRAPH2.WRONG_INPUT '\n' ...
+					['BRAPH2' ':NNVariationalAutoencoderEvaluator:' 'WrongInput'], ...
+					['BRAPH2' ':NNVariationalAutoencoderEvaluator:' 'WrongInput' '\n' ...
 					'The value ' tostring(value, 100, ' ...') ' is not a valid property ' NNVariationalAutoencoderEvaluator.getPropTag(prop) ' (' NNVariationalAutoencoderEvaluator.getFormatTag(NNVariationalAutoencoderEvaluator.getPropFormat(prop)) ').'] ...
 					)
 			end
@@ -674,19 +655,19 @@ classdef NNVariationalAutoencoderEvaluator < NNEvaluator
 			%CALCULATEVALUE calculates the value of a property.
 			%
 			% VALUE = CALCULATEVALUE(EL, PROP) calculates the value of the property
-			%  PROP. It works only with properties with Category.RESULT,
-			%  Category.QUERY, and Category.EVANESCENT. By default this function
+			%  PROP. It works only with properties with 5,
+			%  6, and 7. By default this function
 			%  returns the default value for the prop and should be implemented in the
 			%  subclasses of Element when needed.
 			%
 			% VALUE = CALCULATEVALUE(EL, PROP, VARARGIN) works with properties with
-			%  Category.QUERY.
+			%  6.
 			%
 			% See also getPropDefaultConditioned, conditioning, preset, checkProp,
 			%  postset, postprocessing, checkValue.
 			
 			switch prop
-				case NNVariationalAutoencoderEvaluator.PLOT_LATENT_REPRESENTATIONS % __NNVariationalAutoencoderEvaluator.PLOT_LATENT_REPRESENTATIONS__
+				case 11 % NNVariationalAutoencoderEvaluator.PLOT_LATENT_REPRESENTATIONS
 					nnvae = nne.get('NN');
 					if strcmp(class(nnvae), 'NNBase')
 					    value = [];
@@ -708,7 +689,7 @@ classdef NNVariationalAutoencoderEvaluator < NNEvaluator
 					title('Scatter Plot with Color-Coded Categories');
 					value = [];
 					
-				case NNVariationalAutoencoderEvaluator.PREDICT_ENCODER % __NNVariationalAutoencoderEvaluator.PREDICT_ENCODER__
+				case 12 % NNVariationalAutoencoderEvaluator.PREDICT_ENCODER
 					if isempty(varargin)
 					    value = {};
 					    return
@@ -741,7 +722,7 @@ classdef NNVariationalAutoencoderEvaluator < NNEvaluator
 					value = [{Z}, {Y}];
 					
 				otherwise
-					if prop <= NNEvaluator.getPropNumber()
+					if prop <= 10
 						value = calculateValue@NNEvaluator(nne, prop, varargin{:});
 					else
 						value = calculateValue@Element(nne, prop, varargin{:});

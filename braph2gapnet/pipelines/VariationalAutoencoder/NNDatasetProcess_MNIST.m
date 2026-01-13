@@ -5,6 +5,21 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 	% The MNIST processing for a neural network dataset (NNDatasetProcess_MNIST) processes the raw MNIST data into a neural network dataset. 
 	%  The resulting neural network dataset contains all the datapoints from the raw data, along with its corresponding labels.
 	%
+	% The list of NNDatasetProcess_MNIST properties is:
+	%  <strong>1</strong> <strong>ELCLASS</strong> 	ELCLASS (constant, string) is the class of processing MNIST data for a neural networks datasets.
+	%  <strong>2</strong> <strong>NAME</strong> 	NAME (constant, string) is the name of processing MNIST data for a neural networks datasets.
+	%  <strong>3</strong> <strong>DESCRIPTION</strong> 	DESCRIPTION (constant, string) is the description of processing data for a neural networks datasets.
+	%  <strong>4</strong> <strong>TEMPLATE</strong> 	TEMPLATE (parameter, item) is the template of processing data for a neural networks datasets.
+	%  <strong>5</strong> <strong>ID</strong> 	ID (data, string) is a few-letter code of processing data for a neural networks datasets.
+	%  <strong>6</strong> <strong>LABEL</strong> 	LABEL (metadata, string) is an extended label of processing data for a neural networks datasets.
+	%  <strong>7</strong> <strong>NOTES</strong> 	NOTES (metadata, string) are some specific notes of processing data for a neural networks datasets.
+	%  <strong>8</strong> <strong>TOSTRING</strong> 	TOSTRING (query, string) returns a string that represents the concrete element.
+	%  <strong>9</strong> <strong>D</strong> 	D (result, item) is the neural network dataset containing the datapoint processed from the raw data.
+	%  <strong>10</strong> <strong>MNIST_IMAGE_FILE</strong> 	MNIST_IMAGE_FILE (data, string) contains the file directory of the MNIST data.
+	%  <strong>11</strong> <strong>MNIST_LABEL_FILE</strong> 	MNIST_LABEL_FILE (data, string) contains the file directory of the MNIST labels.
+	%  <strong>12</strong> <strong>EXTRACT_IMAGES</strong> 	EXTRACT_IMAGES (query, cell) extracts the images from the specified IDX files.
+	%  <strong>13</strong> <strong>EXTRACT_LABELS</strong> 	EXTRACT_LABELS (query, stringlist) extracts the labels from the specified IDX files.
+	%
 	% NNDatasetProcess_MNIST methods (constructor):
 	%  NNDatasetProcess_MNIST - constructor
 	%
@@ -93,28 +108,28 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 	%
 	% See also NNDatasetProcess, NNDataPoint.
 	%
-	% BUILD BRAPH2 BRAPH2.BUILD class_name 1
+	% BUILD BRAPH2 7 class_name 1
 	
 	properties (Constant) % properties
-		MNIST_IMAGE_FILE = NNDatasetProcess.getPropNumber() + 1;
+		MNIST_IMAGE_FILE = 10; %CET: Computational Efficiency Trick
 		MNIST_IMAGE_FILE_TAG = 'MNIST_IMAGE_FILE';
-		MNIST_IMAGE_FILE_CATEGORY = Category.DATA;
-		MNIST_IMAGE_FILE_FORMAT = Format.STRING;
+		MNIST_IMAGE_FILE_CATEGORY = 4;
+		MNIST_IMAGE_FILE_FORMAT = 2;
 		
-		MNIST_LABEL_FILE = NNDatasetProcess.getPropNumber() + 2;
+		MNIST_LABEL_FILE = 11; %CET: Computational Efficiency Trick
 		MNIST_LABEL_FILE_TAG = 'MNIST_LABEL_FILE';
-		MNIST_LABEL_FILE_CATEGORY = Category.DATA;
-		MNIST_LABEL_FILE_FORMAT = Format.STRING;
+		MNIST_LABEL_FILE_CATEGORY = 4;
+		MNIST_LABEL_FILE_FORMAT = 2;
 		
-		EXTRACT_IMAGES = NNDatasetProcess.getPropNumber() + 3;
+		EXTRACT_IMAGES = 12; %CET: Computational Efficiency Trick
 		EXTRACT_IMAGES_TAG = 'EXTRACT_IMAGES';
-		EXTRACT_IMAGES_CATEGORY = Category.QUERY;
-		EXTRACT_IMAGES_FORMAT = Format.CELL;
+		EXTRACT_IMAGES_CATEGORY = 6;
+		EXTRACT_IMAGES_FORMAT = 16;
 		
-		EXTRACT_LABELS = NNDatasetProcess.getPropNumber() + 4;
+		EXTRACT_LABELS = 13; %CET: Computational Efficiency Trick
 		EXTRACT_LABELS_TAG = 'EXTRACT_LABELS';
-		EXTRACT_LABELS_CATEGORY = Category.QUERY;
-		EXTRACT_LABELS_FORMAT = Format.STRINGLIST;
+		EXTRACT_LABELS_CATEGORY = 6;
+		EXTRACT_LABELS_FORMAT = 3;
 	end
 	methods % constructor
 		function dproc = NNDatasetProcess_MNIST(varargin)
@@ -127,6 +142,20 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 			% Multiple properties can be initialized at once identifying
 			%  them with either property numbers (PROP) or tags (TAG).
 			%
+			% The list of NNDatasetProcess_MNIST properties is:
+			%  <strong>1</strong> <strong>ELCLASS</strong> 	ELCLASS (constant, string) is the class of processing MNIST data for a neural networks datasets.
+			%  <strong>2</strong> <strong>NAME</strong> 	NAME (constant, string) is the name of processing MNIST data for a neural networks datasets.
+			%  <strong>3</strong> <strong>DESCRIPTION</strong> 	DESCRIPTION (constant, string) is the description of processing data for a neural networks datasets.
+			%  <strong>4</strong> <strong>TEMPLATE</strong> 	TEMPLATE (parameter, item) is the template of processing data for a neural networks datasets.
+			%  <strong>5</strong> <strong>ID</strong> 	ID (data, string) is a few-letter code of processing data for a neural networks datasets.
+			%  <strong>6</strong> <strong>LABEL</strong> 	LABEL (metadata, string) is an extended label of processing data for a neural networks datasets.
+			%  <strong>7</strong> <strong>NOTES</strong> 	NOTES (metadata, string) are some specific notes of processing data for a neural networks datasets.
+			%  <strong>8</strong> <strong>TOSTRING</strong> 	TOSTRING (query, string) returns a string that represents the concrete element.
+			%  <strong>9</strong> <strong>D</strong> 	D (result, item) is the neural network dataset containing the datapoint processed from the raw data.
+			%  <strong>10</strong> <strong>MNIST_IMAGE_FILE</strong> 	MNIST_IMAGE_FILE (data, string) contains the file directory of the MNIST data.
+			%  <strong>11</strong> <strong>MNIST_LABEL_FILE</strong> 	MNIST_LABEL_FILE (data, string) contains the file directory of the MNIST labels.
+			%  <strong>12</strong> <strong>EXTRACT_IMAGES</strong> 	EXTRACT_IMAGES (query, cell) extracts the images from the specified IDX files.
+			%  <strong>13</strong> <strong>EXTRACT_LABELS</strong> 	EXTRACT_LABELS (query, stringlist) extracts the labels from the specified IDX files.
 			%
 			% See also Category, Format.
 			
@@ -179,7 +208,7 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 			%
 			% See also subclasses.
 			
-			subclass_list = subclasses('NNDatasetProcess_MNIST', [], [], true);
+			subclass_list = { 'NNDatasetProcess_MNIST' }; %CET: Computational Efficiency Trick
 		end
 		function prop_list = getProps(category)
 			%GETPROPS returns the property list of processing for a neural network data.
@@ -200,58 +229,28 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 			%
 			% See also getPropNumber, Category.
 			
+			%CET: Computational Efficiency Trick
+			
 			if nargin == 0
-				prop_list = [ ...
-					NNDatasetProcess.getProps() ...
-						NNDatasetProcess_MNIST.MNIST_IMAGE_FILE ...
-						NNDatasetProcess_MNIST.MNIST_LABEL_FILE ...
-						NNDatasetProcess_MNIST.EXTRACT_IMAGES ...
-						NNDatasetProcess_MNIST.EXTRACT_LABELS ...
-						];
+				prop_list = [1 2 3 4 5 6 7 8 9 10 11 12 13];
 				return
 			end
 			
 			switch category
-				case Category.CONSTANT
-					prop_list = [ ...
-						NNDatasetProcess.getProps(Category.CONSTANT) ...
-						];
-				case Category.METADATA
-					prop_list = [ ...
-						NNDatasetProcess.getProps(Category.METADATA) ...
-						];
-				case Category.PARAMETER
-					prop_list = [ ...
-						NNDatasetProcess.getProps(Category.PARAMETER) ...
-						];
-				case Category.DATA
-					prop_list = [ ...
-						NNDatasetProcess.getProps(Category.DATA) ...
-						NNDatasetProcess_MNIST.MNIST_IMAGE_FILE ...
-						NNDatasetProcess_MNIST.MNIST_LABEL_FILE ...
-						];
-				case Category.RESULT
-					prop_list = [
-						NNDatasetProcess.getProps(Category.RESULT) ...
-						];
-				case Category.QUERY
-					prop_list = [ ...
-						NNDatasetProcess.getProps(Category.QUERY) ...
-						NNDatasetProcess_MNIST.EXTRACT_IMAGES ...
-						NNDatasetProcess_MNIST.EXTRACT_LABELS ...
-						];
-				case Category.EVANESCENT
-					prop_list = [ ...
-						NNDatasetProcess.getProps(Category.EVANESCENT) ...
-						];
-				case Category.FIGURE
-					prop_list = [ ...
-						NNDatasetProcess.getProps(Category.FIGURE) ...
-						];
-				case Category.GUI
-					prop_list = [ ...
-						NNDatasetProcess.getProps(Category.GUI) ...
-						];
+				case 1 % Category.CONSTANT
+					prop_list = [1 2 3];
+				case 2 % Category.METADATA
+					prop_list = [6 7];
+				case 3 % Category.PARAMETER
+					prop_list = 4;
+				case 4 % Category.DATA
+					prop_list = [5 10 11];
+				case 5 % Category.RESULT
+					prop_list = 9;
+				case 6 % Category.QUERY
+					prop_list = [8 12 13];
+				otherwise
+					prop_list = [];
 			end
 		end
 		function prop_number = getPropNumber(varargin)
@@ -272,7 +271,29 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 			%
 			% See also getProps, Category.
 			
-			prop_number = numel(NNDatasetProcess_MNIST.getProps(varargin{:}));
+			%CET: Computational Efficiency Trick
+			
+			if nargin == 0
+				prop_number = 13;
+				return
+			end
+			
+			switch varargin{1} % category = varargin{1}
+				case 1 % Category.CONSTANT
+					prop_number = 3;
+				case 2 % Category.METADATA
+					prop_number = 2;
+				case 3 % Category.PARAMETER
+					prop_number = 1;
+				case 4 % Category.DATA
+					prop_number = 3;
+				case 5 % Category.RESULT
+					prop_number = 1;
+				case 6 % Category.QUERY
+					prop_number = 3;
+				otherwise
+					prop_number = 0;
+			end
 		end
 		function check_out = existsProp(prop)
 			%EXISTSPROP checks whether property exists in processing for a neural network data/error.
@@ -300,14 +321,14 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 			%
 			% See also getProps, existsTag.
 			
-			check = any(prop == NNDatasetProcess_MNIST.getProps());
+			check = prop >= 1 && prop <= 13 && round(prop) == prop; %CET: Computational Efficiency Trick
 			
 			if nargout == 1
 				check_out = check;
 			elseif ~check
 				error( ...
-					[BRAPH2.STR ':NNDatasetProcess_MNIST:' BRAPH2.WRONG_INPUT], ...
-					[BRAPH2.STR ':NNDatasetProcess_MNIST:' BRAPH2.WRONG_INPUT '\n' ...
+					['BRAPH2' ':NNDatasetProcess_MNIST:' 'WrongInput'], ...
+					['BRAPH2' ':NNDatasetProcess_MNIST:' 'WrongInput' '\n' ...
 					'The value ' tostring(prop, 100, ' ...') ' is not a valid prop for NNDatasetProcess_MNIST.'] ...
 					)
 			end
@@ -338,15 +359,14 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 			%
 			% See also getProps, existsTag.
 			
-			nndatasetprocess_mnist_tag_list = cellfun(@(x) NNDatasetProcess_MNIST.getPropTag(x), num2cell(NNDatasetProcess_MNIST.getProps()), 'UniformOutput', false);
-			check = any(strcmp(tag, nndatasetprocess_mnist_tag_list));
+			check = any(strcmp(tag, { 'ELCLASS'  'NAME'  'DESCRIPTION'  'TEMPLATE'  'ID'  'LABEL'  'NOTES'  'TOSTRING'  'D'  'MNIST_IMAGE_FILE'  'MNIST_LABEL_FILE'  'EXTRACT_IMAGES'  'EXTRACT_LABELS' })); %CET: Computational Efficiency Trick
 			
 			if nargout == 1
 				check_out = check;
 			elseif ~check
 				error( ...
-					[BRAPH2.STR ':NNDatasetProcess_MNIST:' BRAPH2.WRONG_INPUT], ...
-					[BRAPH2.STR ':NNDatasetProcess_MNIST:' BRAPH2.WRONG_INPUT '\n' ...
+					['BRAPH2' ':NNDatasetProcess_MNIST:' 'WrongInput'], ...
+					['BRAPH2' ':NNDatasetProcess_MNIST:' 'WrongInput' '\n' ...
 					'The value ' tag ' is not a valid tag for NNDatasetProcess_MNIST.'] ...
 					)
 			end
@@ -372,8 +392,7 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 			%  getPropSettings, getPropDefault, checkProp.
 			
 			if ischar(pointer)
-				nndatasetprocess_mnist_tag_list = cellfun(@(x) NNDatasetProcess_MNIST.getPropTag(x), num2cell(NNDatasetProcess_MNIST.getProps()), 'UniformOutput', false);
-				prop = find(strcmp(pointer, nndatasetprocess_mnist_tag_list)); % tag = pointer
+				prop = find(strcmp(pointer, { 'ELCLASS'  'NAME'  'DESCRIPTION'  'TEMPLATE'  'ID'  'LABEL'  'NOTES'  'TOSTRING'  'D'  'MNIST_IMAGE_FILE'  'MNIST_LABEL_FILE'  'EXTRACT_IMAGES'  'EXTRACT_LABELS' })); % tag = pointer %CET: Computational Efficiency Trick
 			else % numeric
 				prop = pointer;
 			end
@@ -401,20 +420,9 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 			if ischar(pointer)
 				tag = pointer;
 			else % numeric
-				prop = pointer;
-				
-				switch prop
-					case NNDatasetProcess_MNIST.MNIST_IMAGE_FILE
-						tag = NNDatasetProcess_MNIST.MNIST_IMAGE_FILE_TAG;
-					case NNDatasetProcess_MNIST.MNIST_LABEL_FILE
-						tag = NNDatasetProcess_MNIST.MNIST_LABEL_FILE_TAG;
-					case NNDatasetProcess_MNIST.EXTRACT_IMAGES
-						tag = NNDatasetProcess_MNIST.EXTRACT_IMAGES_TAG;
-					case NNDatasetProcess_MNIST.EXTRACT_LABELS
-						tag = NNDatasetProcess_MNIST.EXTRACT_LABELS_TAG;
-					otherwise
-						tag = getPropTag@NNDatasetProcess(prop);
-				end
+				%CET: Computational Efficiency Trick
+				nndatasetprocess_mnist_tag_list = { 'ELCLASS'  'NAME'  'DESCRIPTION'  'TEMPLATE'  'ID'  'LABEL'  'NOTES'  'TOSTRING'  'D'  'MNIST_IMAGE_FILE'  'MNIST_LABEL_FILE'  'EXTRACT_IMAGES'  'EXTRACT_LABELS' };
+				tag = nndatasetprocess_mnist_tag_list{pointer}; % prop = pointer
 			end
 		end
 		function prop_category = getPropCategory(pointer)
@@ -439,18 +447,9 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 			
 			prop = NNDatasetProcess_MNIST.getPropProp(pointer);
 			
-			switch prop
-				case NNDatasetProcess_MNIST.MNIST_IMAGE_FILE
-					prop_category = NNDatasetProcess_MNIST.MNIST_IMAGE_FILE_CATEGORY;
-				case NNDatasetProcess_MNIST.MNIST_LABEL_FILE
-					prop_category = NNDatasetProcess_MNIST.MNIST_LABEL_FILE_CATEGORY;
-				case NNDatasetProcess_MNIST.EXTRACT_IMAGES
-					prop_category = NNDatasetProcess_MNIST.EXTRACT_IMAGES_CATEGORY;
-				case NNDatasetProcess_MNIST.EXTRACT_LABELS
-					prop_category = NNDatasetProcess_MNIST.EXTRACT_LABELS_CATEGORY;
-				otherwise
-					prop_category = getPropCategory@NNDatasetProcess(prop);
-			end
+			%CET: Computational Efficiency Trick
+			nndatasetprocess_mnist_category_list = { 1  1  1  3  4  2  2  6  5  4  4  6  6 };
+			prop_category = nndatasetprocess_mnist_category_list{prop};
 		end
 		function prop_format = getPropFormat(pointer)
 			%GETPROPFORMAT returns the format of a property.
@@ -474,18 +473,9 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 			
 			prop = NNDatasetProcess_MNIST.getPropProp(pointer);
 			
-			switch prop
-				case NNDatasetProcess_MNIST.MNIST_IMAGE_FILE
-					prop_format = NNDatasetProcess_MNIST.MNIST_IMAGE_FILE_FORMAT;
-				case NNDatasetProcess_MNIST.MNIST_LABEL_FILE
-					prop_format = NNDatasetProcess_MNIST.MNIST_LABEL_FILE_FORMAT;
-				case NNDatasetProcess_MNIST.EXTRACT_IMAGES
-					prop_format = NNDatasetProcess_MNIST.EXTRACT_IMAGES_FORMAT;
-				case NNDatasetProcess_MNIST.EXTRACT_LABELS
-					prop_format = NNDatasetProcess_MNIST.EXTRACT_LABELS_FORMAT;
-				otherwise
-					prop_format = getPropFormat@NNDatasetProcess(prop);
-			end
+			%CET: Computational Efficiency Trick
+			nndatasetprocess_mnist_format_list = { 2  2  2  8  2  2  2  2  8  2  2  16  3 };
+			prop_format = nndatasetprocess_mnist_format_list{prop};
 		end
 		function prop_description = getPropDescription(pointer)
 			%GETPROPDESCRIPTION returns the description of a property.
@@ -509,34 +499,9 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 			
 			prop = NNDatasetProcess_MNIST.getPropProp(pointer);
 			
-			switch prop
-				case NNDatasetProcess_MNIST.MNIST_IMAGE_FILE
-					prop_description = 'MNIST_IMAGE_FILE (data, string) contains the file directory of the MNIST data.';
-				case NNDatasetProcess_MNIST.MNIST_LABEL_FILE
-					prop_description = 'MNIST_LABEL_FILE (data, string) contains the file directory of the MNIST labels.';
-				case NNDatasetProcess_MNIST.EXTRACT_IMAGES
-					prop_description = 'EXTRACT_IMAGES (query, cell) extracts the images from the specified IDX files.';
-				case NNDatasetProcess_MNIST.EXTRACT_LABELS
-					prop_description = 'EXTRACT_LABELS (query, stringlist) extracts the labels from the specified IDX files.';
-				case NNDatasetProcess_MNIST.ELCLASS
-					prop_description = 'ELCLASS (constant, string) is the class of processing MNIST data for a neural networks datasets.';
-				case NNDatasetProcess_MNIST.NAME
-					prop_description = 'NAME (constant, string) is the name of processing MNIST data for a neural networks datasets.';
-				case NNDatasetProcess_MNIST.DESCRIPTION
-					prop_description = 'DESCRIPTION (constant, string) is the description of processing data for a neural networks datasets.';
-				case NNDatasetProcess_MNIST.TEMPLATE
-					prop_description = 'TEMPLATE (parameter, item) is the template of processing data for a neural networks datasets.';
-				case NNDatasetProcess_MNIST.ID
-					prop_description = 'ID (data, string) is a few-letter code of processing data for a neural networks datasets.';
-				case NNDatasetProcess_MNIST.LABEL
-					prop_description = 'LABEL (metadata, string) is an extended label of processing data for a neural networks datasets.';
-				case NNDatasetProcess_MNIST.NOTES
-					prop_description = 'NOTES (metadata, string) are some specific notes of processing data for a neural networks datasets.';
-				case NNDatasetProcess_MNIST.D
-					prop_description = 'D (result, item) is the neural network dataset containing the datapoint processed from the raw data.';
-				otherwise
-					prop_description = getPropDescription@NNDatasetProcess(prop);
-			end
+			%CET: Computational Efficiency Trick
+			nndatasetprocess_mnist_description_list = { 'ELCLASS (constant, string) is the class of processing MNIST data for a neural networks datasets.'  'NAME (constant, string) is the name of processing MNIST data for a neural networks datasets.'  'DESCRIPTION (constant, string) is the description of processing data for a neural networks datasets.'  'TEMPLATE (parameter, item) is the template of processing data for a neural networks datasets.'  'ID (data, string) is a few-letter code of processing data for a neural networks datasets.'  'LABEL (metadata, string) is an extended label of processing data for a neural networks datasets.'  'NOTES (metadata, string) are some specific notes of processing data for a neural networks datasets.'  'TOSTRING (query, string) returns a string that represents the concrete element.'  'D (result, item) is the neural network dataset containing the datapoint processed from the raw data.'  'MNIST_IMAGE_FILE (data, string) contains the file directory of the MNIST data.'  'MNIST_LABEL_FILE (data, string) contains the file directory of the MNIST labels.'  'EXTRACT_IMAGES (query, cell) extracts the images from the specified IDX files.'  'EXTRACT_LABELS (query, stringlist) extracts the labels from the specified IDX files.' };
+			prop_description = nndatasetprocess_mnist_description_list{prop};
 		end
 		function prop_settings = getPropSettings(pointer)
 			%GETPROPSETTINGS returns the settings of a property.
@@ -560,18 +525,18 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 			
 			prop = NNDatasetProcess_MNIST.getPropProp(pointer);
 			
-			switch prop
-				case NNDatasetProcess_MNIST.MNIST_IMAGE_FILE
-					prop_settings = Format.getFormatSettings(Format.STRING);
-				case NNDatasetProcess_MNIST.MNIST_LABEL_FILE
-					prop_settings = Format.getFormatSettings(Format.STRING);
-				case NNDatasetProcess_MNIST.EXTRACT_IMAGES
-					prop_settings = Format.getFormatSettings(Format.CELL);
-				case NNDatasetProcess_MNIST.EXTRACT_LABELS
-					prop_settings = Format.getFormatSettings(Format.STRINGLIST);
-				case NNDatasetProcess_MNIST.TEMPLATE
+			switch prop %CET: Computational Efficiency Trick
+				case 10 % NNDatasetProcess_MNIST.MNIST_IMAGE_FILE
+					prop_settings = Format.getFormatSettings(2);
+				case 11 % NNDatasetProcess_MNIST.MNIST_LABEL_FILE
+					prop_settings = Format.getFormatSettings(2);
+				case 12 % NNDatasetProcess_MNIST.EXTRACT_IMAGES
+					prop_settings = Format.getFormatSettings(16);
+				case 13 % NNDatasetProcess_MNIST.EXTRACT_LABELS
+					prop_settings = Format.getFormatSettings(3);
+				case 4 % NNDatasetProcess_MNIST.TEMPLATE
 					prop_settings = 'NNDatasetProcess_MNIST';
-				case NNDatasetProcess_MNIST.D
+				case 9 % NNDatasetProcess_MNIST.D
 					prop_settings = 'NNDataset';
 				otherwise
 					prop_settings = getPropSettings@NNDatasetProcess(prop);
@@ -599,31 +564,31 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 			
 			prop = NNDatasetProcess_MNIST.getPropProp(pointer);
 			
-			switch prop
-				case NNDatasetProcess_MNIST.MNIST_IMAGE_FILE
-					prop_default = Format.getFormatDefault(Format.STRING, NNDatasetProcess_MNIST.getPropSettings(prop));
-				case NNDatasetProcess_MNIST.MNIST_LABEL_FILE
-					prop_default = Format.getFormatDefault(Format.STRING, NNDatasetProcess_MNIST.getPropSettings(prop));
-				case NNDatasetProcess_MNIST.EXTRACT_IMAGES
-					prop_default = Format.getFormatDefault(Format.CELL, NNDatasetProcess_MNIST.getPropSettings(prop));
-				case NNDatasetProcess_MNIST.EXTRACT_LABELS
-					prop_default = Format.getFormatDefault(Format.STRINGLIST, NNDatasetProcess_MNIST.getPropSettings(prop));
-				case NNDatasetProcess_MNIST.ELCLASS
+			switch prop %CET: Computational Efficiency Trick
+				case 10 % NNDatasetProcess_MNIST.MNIST_IMAGE_FILE
+					prop_default = Format.getFormatDefault(2, NNDatasetProcess_MNIST.getPropSettings(prop));
+				case 11 % NNDatasetProcess_MNIST.MNIST_LABEL_FILE
+					prop_default = Format.getFormatDefault(2, NNDatasetProcess_MNIST.getPropSettings(prop));
+				case 12 % NNDatasetProcess_MNIST.EXTRACT_IMAGES
+					prop_default = Format.getFormatDefault(16, NNDatasetProcess_MNIST.getPropSettings(prop));
+				case 13 % NNDatasetProcess_MNIST.EXTRACT_LABELS
+					prop_default = Format.getFormatDefault(3, NNDatasetProcess_MNIST.getPropSettings(prop));
+				case 1 % NNDatasetProcess_MNIST.ELCLASS
 					prop_default = 'NNDatasetProcess_MNIST';
-				case NNDatasetProcess_MNIST.NAME
+				case 2 % NNDatasetProcess_MNIST.NAME
 					prop_default = 'Processing MNIST for a Neural Network Dataset';
-				case NNDatasetProcess_MNIST.DESCRIPTION
+				case 3 % NNDatasetProcess_MNIST.DESCRIPTION
 					prop_default = 'The MNIST processing for a neural network dataset (NNDatasetProcess_MNIST) processes the raw MNIST data into a neural network dataset. The resulting neural network dataset contains all the datapoints from the raw data, along with its corresponding labels.';
-				case NNDatasetProcess_MNIST.TEMPLATE
-					prop_default = Format.getFormatDefault(Format.ITEM, NNDatasetProcess_MNIST.getPropSettings(prop));
-				case NNDatasetProcess_MNIST.ID
+				case 4 % NNDatasetProcess_MNIST.TEMPLATE
+					prop_default = Format.getFormatDefault(8, NNDatasetProcess_MNIST.getPropSettings(prop));
+				case 5 % NNDatasetProcess_MNIST.ID
 					prop_default = 'NNDatasetProcess_MNIST ID';
-				case NNDatasetProcess_MNIST.LABEL
+				case 6 % NNDatasetProcess_MNIST.LABEL
 					prop_default = 'NNDatasetProcess_MNIST label';
-				case NNDatasetProcess_MNIST.NOTES
+				case 7 % NNDatasetProcess_MNIST.NOTES
 					prop_default = 'NNDatasetProcess_MNIST notes';
-				case NNDatasetProcess_MNIST.D
-					prop_default = Format.getFormatDefault(Format.ITEM, NNDatasetProcess_MNIST.getPropSettings(prop));
+				case 9 % NNDatasetProcess_MNIST.D
+					prop_default = Format.getFormatDefault(8, NNDatasetProcess_MNIST.getPropSettings(prop));
 				otherwise
 					prop_default = getPropDefault@NNDatasetProcess(prop);
 			end
@@ -669,15 +634,15 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 			% 
 			% DPROC.CHECKPROP(POINTER, VALUE) throws an error if VALUE is
 			%  NOT an acceptable value for the format of the property POINTER.
-			%  Error id: €BRAPH2.STR€:NNDatasetProcess_MNIST:€BRAPH2.WRONG_INPUT€
+			%  Error id: BRAPH2:NNDatasetProcess_MNIST:WrongInput
 			% 
 			% Alternative forms to call this method are (POINTER = PROP or TAG):
 			%  DPROC.CHECKPROP(POINTER, VALUE) throws error if VALUE has not a valid format for PROP of DPROC.
-			%   Error id: €BRAPH2.STR€:NNDatasetProcess_MNIST:€BRAPH2.WRONG_INPUT€
+			%   Error id: BRAPH2:NNDatasetProcess_MNIST:WrongInput
 			%  Element.CHECKPROP(NNDatasetProcess_MNIST, PROP, VALUE) throws error if VALUE has not a valid format for PROP of NNDatasetProcess_MNIST.
-			%   Error id: €BRAPH2.STR€:NNDatasetProcess_MNIST:€BRAPH2.WRONG_INPUT€
+			%   Error id: BRAPH2:NNDatasetProcess_MNIST:WrongInput
 			%  DPROC.CHECKPROP(NNDatasetProcess_MNIST, PROP, VALUE) throws error if VALUE has not a valid format for PROP of NNDatasetProcess_MNIST.
-			%   Error id: €BRAPH2.STR€:NNDatasetProcess_MNIST:€BRAPH2.WRONG_INPUT€]
+			%   Error id: BRAPH2:NNDatasetProcess_MNIST:WrongInput]
 			% 
 			% Note that the Element.CHECKPROP(DPROC) and Element.CHECKPROP('NNDatasetProcess_MNIST')
 			%  are less computationally efficient.
@@ -688,20 +653,20 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 			prop = NNDatasetProcess_MNIST.getPropProp(pointer);
 			
 			switch prop
-				case NNDatasetProcess_MNIST.MNIST_IMAGE_FILE % __NNDatasetProcess_MNIST.MNIST_IMAGE_FILE__
-					check = Format.checkFormat(Format.STRING, value, NNDatasetProcess_MNIST.getPropSettings(prop));
-				case NNDatasetProcess_MNIST.MNIST_LABEL_FILE % __NNDatasetProcess_MNIST.MNIST_LABEL_FILE__
-					check = Format.checkFormat(Format.STRING, value, NNDatasetProcess_MNIST.getPropSettings(prop));
-				case NNDatasetProcess_MNIST.EXTRACT_IMAGES % __NNDatasetProcess_MNIST.EXTRACT_IMAGES__
-					check = Format.checkFormat(Format.CELL, value, NNDatasetProcess_MNIST.getPropSettings(prop));
-				case NNDatasetProcess_MNIST.EXTRACT_LABELS % __NNDatasetProcess_MNIST.EXTRACT_LABELS__
-					check = Format.checkFormat(Format.STRINGLIST, value, NNDatasetProcess_MNIST.getPropSettings(prop));
-				case NNDatasetProcess_MNIST.TEMPLATE % __NNDatasetProcess_MNIST.TEMPLATE__
-					check = Format.checkFormat(Format.ITEM, value, NNDatasetProcess_MNIST.getPropSettings(prop));
-				case NNDatasetProcess_MNIST.D % __NNDatasetProcess_MNIST.D__
-					check = Format.checkFormat(Format.ITEM, value, NNDatasetProcess_MNIST.getPropSettings(prop));
+				case 10 % NNDatasetProcess_MNIST.MNIST_IMAGE_FILE
+					check = Format.checkFormat(2, value, NNDatasetProcess_MNIST.getPropSettings(prop));
+				case 11 % NNDatasetProcess_MNIST.MNIST_LABEL_FILE
+					check = Format.checkFormat(2, value, NNDatasetProcess_MNIST.getPropSettings(prop));
+				case 12 % NNDatasetProcess_MNIST.EXTRACT_IMAGES
+					check = Format.checkFormat(16, value, NNDatasetProcess_MNIST.getPropSettings(prop));
+				case 13 % NNDatasetProcess_MNIST.EXTRACT_LABELS
+					check = Format.checkFormat(3, value, NNDatasetProcess_MNIST.getPropSettings(prop));
+				case 4 % NNDatasetProcess_MNIST.TEMPLATE
+					check = Format.checkFormat(8, value, NNDatasetProcess_MNIST.getPropSettings(prop));
+				case 9 % NNDatasetProcess_MNIST.D
+					check = Format.checkFormat(8, value, NNDatasetProcess_MNIST.getPropSettings(prop));
 				otherwise
-					if prop <= NNDatasetProcess.getPropNumber()
+					if prop <= 9
 						check = checkProp@NNDatasetProcess(prop, value);
 					end
 			end
@@ -710,8 +675,8 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 				prop_check = check;
 			elseif ~check
 				error( ...
-					[BRAPH2.STR ':NNDatasetProcess_MNIST:' BRAPH2.WRONG_INPUT], ...
-					[BRAPH2.STR ':NNDatasetProcess_MNIST:' BRAPH2.WRONG_INPUT '\n' ...
+					['BRAPH2' ':NNDatasetProcess_MNIST:' 'WrongInput'], ...
+					['BRAPH2' ':NNDatasetProcess_MNIST:' 'WrongInput' '\n' ...
 					'The value ' tostring(value, 100, ' ...') ' is not a valid property ' NNDatasetProcess_MNIST.getPropTag(prop) ' (' NNDatasetProcess_MNIST.getFormatTag(NNDatasetProcess_MNIST.getPropFormat(prop)) ').'] ...
 					)
 			end
@@ -722,19 +687,19 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 			%CALCULATEVALUE calculates the value of a property.
 			%
 			% VALUE = CALCULATEVALUE(EL, PROP) calculates the value of the property
-			%  PROP. It works only with properties with Category.RESULT,
-			%  Category.QUERY, and Category.EVANESCENT. By default this function
+			%  PROP. It works only with properties with 5,
+			%  6, and 7. By default this function
 			%  returns the default value for the prop and should be implemented in the
 			%  subclasses of Element when needed.
 			%
 			% VALUE = CALCULATEVALUE(EL, PROP, VARARGIN) works with properties with
-			%  Category.QUERY.
+			%  6.
 			%
 			% See also getPropDefaultConditioned, conditioning, preset, checkProp,
 			%  postset, postprocessing, checkValue.
 			
 			switch prop
-				case NNDatasetProcess_MNIST.EXTRACT_IMAGES % __NNDatasetProcess_MNIST.EXTRACT_IMAGES__
+				case 12 % NNDatasetProcess_MNIST.EXTRACT_IMAGES
 					dataFolder = fullfile(tempdir, 'mnist');
 					filename = dproc.get('MNIST_IMAGE_FILE');
 					if isempty(filename)
@@ -774,7 +739,7 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 					    value{i} =  X(:, :, :, i);
 					end
 					
-				case NNDatasetProcess_MNIST.EXTRACT_LABELS % __NNDatasetProcess_MNIST.EXTRACT_LABELS__
+				case 13 % NNDatasetProcess_MNIST.EXTRACT_LABELS
 					dataFolder = fullfile(tempdir, 'mnist');
 					filename = dproc.get('MNIST_LABEL_FILE');
 					if isempty(filename)
@@ -809,8 +774,8 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 					    value{i} = char(Y(i));
 					end
 					
-				case NNDatasetProcess_MNIST.D % __NNDatasetProcess_MNIST.D__
-					rng_settings_ = rng(); rng(dproc.getPropSeed(NNDatasetProcess_MNIST.D), 'twister')
+				case 9 % NNDatasetProcess_MNIST.D
+					rng_settings_ = rng(); rng(dproc.getPropSeed(9), 'twister')
 					
 					raw_image_its = dproc.get('EXTRACT_IMAGES');
 					raw_label_its = dproc.get('EXTRACT_LABELS');
@@ -834,7 +799,7 @@ classdef NNDatasetProcess_MNIST < NNDatasetProcess
 					rng(rng_settings_)
 					
 				otherwise
-					if prop <= NNDatasetProcess.getPropNumber()
+					if prop <= 9
 						value = calculateValue@NNDatasetProcess(dproc, prop, varargin{:});
 					else
 						value = calculateValue@Element(dproc, prop, varargin{:});

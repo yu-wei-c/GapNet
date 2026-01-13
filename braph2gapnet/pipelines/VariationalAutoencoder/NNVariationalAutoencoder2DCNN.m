@@ -6,6 +6,43 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 	% The resulting combined dataset contains all the unique datapoints from the input datasets, 
 	% and any overlapping datapoints are excluded to ensure data consistency.
 	%
+	% The list of NNVariationalAutoencoder2DCNN properties is:
+	%  <strong>1</strong> <strong>ELCLASS</strong> 	ELCLASS (constant, string) is the class of the combiner of neural networks datasets.
+	%  <strong>2</strong> <strong>NAME</strong> 	NAME (constant, string) is the name of the combiner of neural networks datasets.
+	%  <strong>3</strong> <strong>DESCRIPTION</strong> 	DESCRIPTION (constant, string) is the description of the combiner of neural networks datasets.
+	%  <strong>4</strong> <strong>TEMPLATE</strong> 	TEMPLATE (parameter, item) is the template of the combiner of neural networks datasets.
+	%  <strong>5</strong> <strong>ID</strong> 	ID (data, string) is a few-letter code of the combiner of neural networks datasets.
+	%  <strong>6</strong> <strong>LABEL</strong> 	LABEL (metadata, string) is an extended label of the combiner of neural networks datasets.
+	%  <strong>7</strong> <strong>NOTES</strong> 	NOTES (metadata, string) are some specific notes of the combiner of neural networks datasets.
+	%  <strong>8</strong> <strong>TOSTRING</strong> 	TOSTRING (query, string) returns a string that represents the concrete element.
+	%  <strong>9</strong> <strong>D</strong> 	D (data, item) is the dataset to train the neural network model, and its data point class DP_CLASS defaults to one of the compatible classes within the set of DP_CLASSES.
+	%  <strong>10</strong> <strong>DP_CLASSES</strong> 	DP_CLASSES (parameter, classlist) is the list of compatible data points.
+	%  <strong>11</strong> <strong>EPOCHS</strong> 	EPOCHS (parameter, scalar) is the maximum number of epochs.
+	%  <strong>12</strong> <strong>BATCH</strong> 	BATCH (parameter, scalar) is the size of the mini-batch used for each training iteration.
+	%  <strong>13</strong> <strong>SHUFFLE</strong> 	SHUFFLE (parameter, option) is an option for data shuffling.
+	%  <strong>14</strong> <strong>SOLVER</strong> 	SOLVER (parameter, option) is an option for the solver.
+	%  <strong>15</strong> <strong>MODEL</strong> 	MODEL (result, net) is a trained neural network model with the given dataset.
+	%  <strong>16</strong> <strong>INPUTS</strong> 	INPUTS (query, cell) constructs the cell array of the data.
+	%  <strong>17</strong> <strong>TARGETS</strong> 	TARGETS (query, cell) constructs the cell array of the targets.
+	%  <strong>18</strong> <strong>TRAIN</strong> 	TRAIN (query, empty) trains the neural network model with the given dataset.
+	%  <strong>19</strong> <strong>VERBOSE</strong> 	VERBOSE (gui, logical) is an indicator to display training progress information.
+	%  <strong>20</strong> <strong>PLOT_TRAINING</strong> 	PLOT_TRAINING (metadata, option) determines whether to plot the training progress.
+	%  <strong>21</strong> <strong>PREDICT</strong> 	PREDICT (query, cell) returns the predictions of the trained neural network for a dataset.
+	%  <strong>22</strong> <strong>LEARN_RATE</strong> 	LEARN_RATE (parameter, scalar) is the learning rate for optimisation.
+	%  <strong>23</strong> <strong>NUM_LATENT_REP</strong> 	NUM_LATENT_REP (parameter, scalar) is the number of latent representations (latent dimensions).
+	%  <strong>24</strong> <strong>SIZE_INPUT</strong> 	SIZE_INPUT (parameter, rvector) is the size of the input image.
+	%  <strong>25</strong> <strong>ITERATION_DIM</strong> 	ITERATION_DIM (parameter, scalar) is the iteration dimension.
+	%  <strong>26</strong> <strong>NUM_MBQ_OUTPUT</strong> 	NUM_MBQ_OUTPUT (parameter, scalar) is the number of outputs produced by the minibatchqueue (MBQ).
+	%  <strong>27</strong> <strong>MINIBATCH_FORMAT_INPUT</strong> 	MINIBATCH_FORMAT_INPUT (query, string) returns the elbo loss.
+	%  <strong>28</strong> <strong>MINIBATCH_FORMAT_TARGET</strong> 	MINIBATCH_FORMAT_TARGET (query, string) returns the elbo loss.
+	%  <strong>29</strong> <strong>ENCODER</strong> 	ENCODER (data, net) is a learnable encoder network (e.g., a dlnetwork) that outputs μ and log σ² and samples z via reparameterisation.
+	%  <strong>30</strong> <strong>DECODER</strong> 	DECODER (data, net) is a learnable decoder network (e.g., a dlnetwork) that maps latent samples z back to the input space.
+	%  <strong>31</strong> <strong>MBQ</strong> 	MBQ (query, empty) returns a configured minibatchqueue (MBQ) for training on dataset D.
+	%  <strong>32</strong> <strong>LOSS_FN</strong> 	LOSS_FN (query, scalar) returns the scalar training loss (negative ELBO), computed as a reconstruction term plus a Kullback–Leibler divergence that regularises q(z|x) towards N(0, I).
+	%  <strong>33</strong> <strong>CHANNELS_PER_LAYER</strong> 	CHANNELS_PER_LAYER (parameter, rvector) is the size of the input image.
+	%  <strong>34</strong> <strong>SIZE_FILTER</strong> 	SIZE_FILTER (parameter, rvector) is the size of the input image.
+	%  <strong>35</strong> <strong>STRIDE_PER_LAYER</strong> 	STRIDE_PER_LAYER (parameter, rvector) is the size of the input image.
+	%
 	% NNVariationalAutoencoder2DCNN methods (constructor):
 	%  NNVariationalAutoencoder2DCNN - constructor
 	%
@@ -94,23 +131,23 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 	%
 	% See also NNDataset, NNDatasetSplit.
 	%
-	% BUILD BRAPH2 BRAPH2.BUILD class_name 1
+	% BUILD BRAPH2 7 class_name 1
 	
 	properties (Constant) % properties
-		CHANNELS_PER_LAYER = NNVariationalAutoencoder.getPropNumber() + 1;
+		CHANNELS_PER_LAYER = 33; %CET: Computational Efficiency Trick
 		CHANNELS_PER_LAYER_TAG = 'CHANNELS_PER_LAYER';
-		CHANNELS_PER_LAYER_CATEGORY = Category.PARAMETER;
-		CHANNELS_PER_LAYER_FORMAT = Format.RVECTOR;
+		CHANNELS_PER_LAYER_CATEGORY = 3;
+		CHANNELS_PER_LAYER_FORMAT = 12;
 		
-		SIZE_FILTER = NNVariationalAutoencoder.getPropNumber() + 2;
+		SIZE_FILTER = 34; %CET: Computational Efficiency Trick
 		SIZE_FILTER_TAG = 'SIZE_FILTER';
-		SIZE_FILTER_CATEGORY = Category.PARAMETER;
-		SIZE_FILTER_FORMAT = Format.RVECTOR;
+		SIZE_FILTER_CATEGORY = 3;
+		SIZE_FILTER_FORMAT = 12;
 		
-		STRIDE_PER_LAYER = NNVariationalAutoencoder.getPropNumber() + 3;
+		STRIDE_PER_LAYER = 35; %CET: Computational Efficiency Trick
 		STRIDE_PER_LAYER_TAG = 'STRIDE_PER_LAYER';
-		STRIDE_PER_LAYER_CATEGORY = Category.PARAMETER;
-		STRIDE_PER_LAYER_FORMAT = Format.RVECTOR;
+		STRIDE_PER_LAYER_CATEGORY = 3;
+		STRIDE_PER_LAYER_FORMAT = 12;
 	end
 	methods % constructor
 		function nnvae = NNVariationalAutoencoder2DCNN(varargin)
@@ -123,6 +160,42 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 			% Multiple properties can be initialized at once identifying
 			%  them with either property numbers (PROP) or tags (TAG).
 			%
+			% The list of NNVariationalAutoencoder2DCNN properties is:
+			%  <strong>1</strong> <strong>ELCLASS</strong> 	ELCLASS (constant, string) is the class of the combiner of neural networks datasets.
+			%  <strong>2</strong> <strong>NAME</strong> 	NAME (constant, string) is the name of the combiner of neural networks datasets.
+			%  <strong>3</strong> <strong>DESCRIPTION</strong> 	DESCRIPTION (constant, string) is the description of the combiner of neural networks datasets.
+			%  <strong>4</strong> <strong>TEMPLATE</strong> 	TEMPLATE (parameter, item) is the template of the combiner of neural networks datasets.
+			%  <strong>5</strong> <strong>ID</strong> 	ID (data, string) is a few-letter code of the combiner of neural networks datasets.
+			%  <strong>6</strong> <strong>LABEL</strong> 	LABEL (metadata, string) is an extended label of the combiner of neural networks datasets.
+			%  <strong>7</strong> <strong>NOTES</strong> 	NOTES (metadata, string) are some specific notes of the combiner of neural networks datasets.
+			%  <strong>8</strong> <strong>TOSTRING</strong> 	TOSTRING (query, string) returns a string that represents the concrete element.
+			%  <strong>9</strong> <strong>D</strong> 	D (data, item) is the dataset to train the neural network model, and its data point class DP_CLASS defaults to one of the compatible classes within the set of DP_CLASSES.
+			%  <strong>10</strong> <strong>DP_CLASSES</strong> 	DP_CLASSES (parameter, classlist) is the list of compatible data points.
+			%  <strong>11</strong> <strong>EPOCHS</strong> 	EPOCHS (parameter, scalar) is the maximum number of epochs.
+			%  <strong>12</strong> <strong>BATCH</strong> 	BATCH (parameter, scalar) is the size of the mini-batch used for each training iteration.
+			%  <strong>13</strong> <strong>SHUFFLE</strong> 	SHUFFLE (parameter, option) is an option for data shuffling.
+			%  <strong>14</strong> <strong>SOLVER</strong> 	SOLVER (parameter, option) is an option for the solver.
+			%  <strong>15</strong> <strong>MODEL</strong> 	MODEL (result, net) is a trained neural network model with the given dataset.
+			%  <strong>16</strong> <strong>INPUTS</strong> 	INPUTS (query, cell) constructs the cell array of the data.
+			%  <strong>17</strong> <strong>TARGETS</strong> 	TARGETS (query, cell) constructs the cell array of the targets.
+			%  <strong>18</strong> <strong>TRAIN</strong> 	TRAIN (query, empty) trains the neural network model with the given dataset.
+			%  <strong>19</strong> <strong>VERBOSE</strong> 	VERBOSE (gui, logical) is an indicator to display training progress information.
+			%  <strong>20</strong> <strong>PLOT_TRAINING</strong> 	PLOT_TRAINING (metadata, option) determines whether to plot the training progress.
+			%  <strong>21</strong> <strong>PREDICT</strong> 	PREDICT (query, cell) returns the predictions of the trained neural network for a dataset.
+			%  <strong>22</strong> <strong>LEARN_RATE</strong> 	LEARN_RATE (parameter, scalar) is the learning rate for optimisation.
+			%  <strong>23</strong> <strong>NUM_LATENT_REP</strong> 	NUM_LATENT_REP (parameter, scalar) is the number of latent representations (latent dimensions).
+			%  <strong>24</strong> <strong>SIZE_INPUT</strong> 	SIZE_INPUT (parameter, rvector) is the size of the input image.
+			%  <strong>25</strong> <strong>ITERATION_DIM</strong> 	ITERATION_DIM (parameter, scalar) is the iteration dimension.
+			%  <strong>26</strong> <strong>NUM_MBQ_OUTPUT</strong> 	NUM_MBQ_OUTPUT (parameter, scalar) is the number of outputs produced by the minibatchqueue (MBQ).
+			%  <strong>27</strong> <strong>MINIBATCH_FORMAT_INPUT</strong> 	MINIBATCH_FORMAT_INPUT (query, string) returns the elbo loss.
+			%  <strong>28</strong> <strong>MINIBATCH_FORMAT_TARGET</strong> 	MINIBATCH_FORMAT_TARGET (query, string) returns the elbo loss.
+			%  <strong>29</strong> <strong>ENCODER</strong> 	ENCODER (data, net) is a learnable encoder network (e.g., a dlnetwork) that outputs μ and log σ² and samples z via reparameterisation.
+			%  <strong>30</strong> <strong>DECODER</strong> 	DECODER (data, net) is a learnable decoder network (e.g., a dlnetwork) that maps latent samples z back to the input space.
+			%  <strong>31</strong> <strong>MBQ</strong> 	MBQ (query, empty) returns a configured minibatchqueue (MBQ) for training on dataset D.
+			%  <strong>32</strong> <strong>LOSS_FN</strong> 	LOSS_FN (query, scalar) returns the scalar training loss (negative ELBO), computed as a reconstruction term plus a Kullback–Leibler divergence that regularises q(z|x) towards N(0, I).
+			%  <strong>33</strong> <strong>CHANNELS_PER_LAYER</strong> 	CHANNELS_PER_LAYER (parameter, rvector) is the size of the input image.
+			%  <strong>34</strong> <strong>SIZE_FILTER</strong> 	SIZE_FILTER (parameter, rvector) is the size of the input image.
+			%  <strong>35</strong> <strong>STRIDE_PER_LAYER</strong> 	STRIDE_PER_LAYER (parameter, rvector) is the size of the input image.
 			%
 			% See also Category, Format.
 			
@@ -175,7 +248,7 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 			%
 			% See also subclasses.
 			
-			subclass_list = subclasses('NNVariationalAutoencoder2DCNN', [], [], true);
+			subclass_list = { 'NNVariationalAutoencoder2DCNN' }; %CET: Computational Efficiency Trick
 		end
 		function prop_list = getProps(category)
 			%GETPROPS returns the property list of normalizer of a neural network data.
@@ -196,56 +269,30 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 			%
 			% See also getPropNumber, Category.
 			
+			%CET: Computational Efficiency Trick
+			
 			if nargin == 0
-				prop_list = [ ...
-					NNVariationalAutoencoder.getProps() ...
-						NNVariationalAutoencoder2DCNN.CHANNELS_PER_LAYER ...
-						NNVariationalAutoencoder2DCNN.SIZE_FILTER ...
-						NNVariationalAutoencoder2DCNN.STRIDE_PER_LAYER ...
-						];
+				prop_list = [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35];
 				return
 			end
 			
 			switch category
-				case Category.CONSTANT
-					prop_list = [ ...
-						NNVariationalAutoencoder.getProps(Category.CONSTANT) ...
-						];
-				case Category.METADATA
-					prop_list = [ ...
-						NNVariationalAutoencoder.getProps(Category.METADATA) ...
-						];
-				case Category.PARAMETER
-					prop_list = [ ...
-						NNVariationalAutoencoder.getProps(Category.PARAMETER) ...
-						NNVariationalAutoencoder2DCNN.CHANNELS_PER_LAYER ...
-						NNVariationalAutoencoder2DCNN.SIZE_FILTER ...
-						NNVariationalAutoencoder2DCNN.STRIDE_PER_LAYER ...
-						];
-				case Category.DATA
-					prop_list = [ ...
-						NNVariationalAutoencoder.getProps(Category.DATA) ...
-						];
-				case Category.RESULT
-					prop_list = [
-						NNVariationalAutoencoder.getProps(Category.RESULT) ...
-						];
-				case Category.QUERY
-					prop_list = [ ...
-						NNVariationalAutoencoder.getProps(Category.QUERY) ...
-						];
-				case Category.EVANESCENT
-					prop_list = [ ...
-						NNVariationalAutoencoder.getProps(Category.EVANESCENT) ...
-						];
-				case Category.FIGURE
-					prop_list = [ ...
-						NNVariationalAutoencoder.getProps(Category.FIGURE) ...
-						];
-				case Category.GUI
-					prop_list = [ ...
-						NNVariationalAutoencoder.getProps(Category.GUI) ...
-						];
+				case 1 % Category.CONSTANT
+					prop_list = [1 2 3];
+				case 2 % Category.METADATA
+					prop_list = [6 7 20];
+				case 3 % Category.PARAMETER
+					prop_list = [4 10 11 12 13 14 22 23 24 25 26 33 34 35];
+				case 4 % Category.DATA
+					prop_list = [5 9 29 30];
+				case 5 % Category.RESULT
+					prop_list = 15;
+				case 6 % Category.QUERY
+					prop_list = [8 16 17 18 21 27 28 31 32];
+				case 9 % Category.GUI
+					prop_list = 19;
+				otherwise
+					prop_list = [];
 			end
 		end
 		function prop_number = getPropNumber(varargin)
@@ -266,7 +313,31 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 			%
 			% See also getProps, Category.
 			
-			prop_number = numel(NNVariationalAutoencoder2DCNN.getProps(varargin{:}));
+			%CET: Computational Efficiency Trick
+			
+			if nargin == 0
+				prop_number = 35;
+				return
+			end
+			
+			switch varargin{1} % category = varargin{1}
+				case 1 % Category.CONSTANT
+					prop_number = 3;
+				case 2 % Category.METADATA
+					prop_number = 3;
+				case 3 % Category.PARAMETER
+					prop_number = 14;
+				case 4 % Category.DATA
+					prop_number = 4;
+				case 5 % Category.RESULT
+					prop_number = 1;
+				case 6 % Category.QUERY
+					prop_number = 9;
+				case 9 % Category.GUI
+					prop_number = 1;
+				otherwise
+					prop_number = 0;
+			end
 		end
 		function check_out = existsProp(prop)
 			%EXISTSPROP checks whether property exists in normalizer of a neural network data/error.
@@ -294,14 +365,14 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 			%
 			% See also getProps, existsTag.
 			
-			check = any(prop == NNVariationalAutoencoder2DCNN.getProps());
+			check = prop >= 1 && prop <= 35 && round(prop) == prop; %CET: Computational Efficiency Trick
 			
 			if nargout == 1
 				check_out = check;
 			elseif ~check
 				error( ...
-					[BRAPH2.STR ':NNVariationalAutoencoder2DCNN:' BRAPH2.WRONG_INPUT], ...
-					[BRAPH2.STR ':NNVariationalAutoencoder2DCNN:' BRAPH2.WRONG_INPUT '\n' ...
+					['BRAPH2' ':NNVariationalAutoencoder2DCNN:' 'WrongInput'], ...
+					['BRAPH2' ':NNVariationalAutoencoder2DCNN:' 'WrongInput' '\n' ...
 					'The value ' tostring(prop, 100, ' ...') ' is not a valid prop for NNVariationalAutoencoder2DCNN.'] ...
 					)
 			end
@@ -332,15 +403,14 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 			%
 			% See also getProps, existsTag.
 			
-			nnvariationalautoencoder2dcnn_tag_list = cellfun(@(x) NNVariationalAutoencoder2DCNN.getPropTag(x), num2cell(NNVariationalAutoencoder2DCNN.getProps()), 'UniformOutput', false);
-			check = any(strcmp(tag, nnvariationalautoencoder2dcnn_tag_list));
+			check = any(strcmp(tag, { 'ELCLASS'  'NAME'  'DESCRIPTION'  'TEMPLATE'  'ID'  'LABEL'  'NOTES'  'TOSTRING'  'D'  'DP_CLASSES'  'EPOCHS'  'BATCH'  'SHUFFLE'  'SOLVER'  'MODEL'  'INPUTS'  'TARGETS'  'TRAIN'  'VERBOSE'  'PLOT_TRAINING'  'PREDICT'  'LEARN_RATE'  'NUM_LATENT_REP'  'SIZE_INPUT'  'ITERATION_DIM'  'NUM_MBQ_OUTPUT'  'MINIBATCH_FORMAT_INPUT'  'MINIBATCH_FORMAT_TARGET'  'ENCODER'  'DECODER'  'MBQ'  'LOSS_FN'  'CHANNELS_PER_LAYER'  'SIZE_FILTER'  'STRIDE_PER_LAYER' })); %CET: Computational Efficiency Trick
 			
 			if nargout == 1
 				check_out = check;
 			elseif ~check
 				error( ...
-					[BRAPH2.STR ':NNVariationalAutoencoder2DCNN:' BRAPH2.WRONG_INPUT], ...
-					[BRAPH2.STR ':NNVariationalAutoencoder2DCNN:' BRAPH2.WRONG_INPUT '\n' ...
+					['BRAPH2' ':NNVariationalAutoencoder2DCNN:' 'WrongInput'], ...
+					['BRAPH2' ':NNVariationalAutoencoder2DCNN:' 'WrongInput' '\n' ...
 					'The value ' tag ' is not a valid tag for NNVariationalAutoencoder2DCNN.'] ...
 					)
 			end
@@ -366,8 +436,7 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 			%  getPropSettings, getPropDefault, checkProp.
 			
 			if ischar(pointer)
-				nnvariationalautoencoder2dcnn_tag_list = cellfun(@(x) NNVariationalAutoencoder2DCNN.getPropTag(x), num2cell(NNVariationalAutoencoder2DCNN.getProps()), 'UniformOutput', false);
-				prop = find(strcmp(pointer, nnvariationalautoencoder2dcnn_tag_list)); % tag = pointer
+				prop = find(strcmp(pointer, { 'ELCLASS'  'NAME'  'DESCRIPTION'  'TEMPLATE'  'ID'  'LABEL'  'NOTES'  'TOSTRING'  'D'  'DP_CLASSES'  'EPOCHS'  'BATCH'  'SHUFFLE'  'SOLVER'  'MODEL'  'INPUTS'  'TARGETS'  'TRAIN'  'VERBOSE'  'PLOT_TRAINING'  'PREDICT'  'LEARN_RATE'  'NUM_LATENT_REP'  'SIZE_INPUT'  'ITERATION_DIM'  'NUM_MBQ_OUTPUT'  'MINIBATCH_FORMAT_INPUT'  'MINIBATCH_FORMAT_TARGET'  'ENCODER'  'DECODER'  'MBQ'  'LOSS_FN'  'CHANNELS_PER_LAYER'  'SIZE_FILTER'  'STRIDE_PER_LAYER' })); % tag = pointer %CET: Computational Efficiency Trick
 			else % numeric
 				prop = pointer;
 			end
@@ -395,18 +464,9 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 			if ischar(pointer)
 				tag = pointer;
 			else % numeric
-				prop = pointer;
-				
-				switch prop
-					case NNVariationalAutoencoder2DCNN.CHANNELS_PER_LAYER
-						tag = NNVariationalAutoencoder2DCNN.CHANNELS_PER_LAYER_TAG;
-					case NNVariationalAutoencoder2DCNN.SIZE_FILTER
-						tag = NNVariationalAutoencoder2DCNN.SIZE_FILTER_TAG;
-					case NNVariationalAutoencoder2DCNN.STRIDE_PER_LAYER
-						tag = NNVariationalAutoencoder2DCNN.STRIDE_PER_LAYER_TAG;
-					otherwise
-						tag = getPropTag@NNVariationalAutoencoder(prop);
-				end
+				%CET: Computational Efficiency Trick
+				nnvariationalautoencoder2dcnn_tag_list = { 'ELCLASS'  'NAME'  'DESCRIPTION'  'TEMPLATE'  'ID'  'LABEL'  'NOTES'  'TOSTRING'  'D'  'DP_CLASSES'  'EPOCHS'  'BATCH'  'SHUFFLE'  'SOLVER'  'MODEL'  'INPUTS'  'TARGETS'  'TRAIN'  'VERBOSE'  'PLOT_TRAINING'  'PREDICT'  'LEARN_RATE'  'NUM_LATENT_REP'  'SIZE_INPUT'  'ITERATION_DIM'  'NUM_MBQ_OUTPUT'  'MINIBATCH_FORMAT_INPUT'  'MINIBATCH_FORMAT_TARGET'  'ENCODER'  'DECODER'  'MBQ'  'LOSS_FN'  'CHANNELS_PER_LAYER'  'SIZE_FILTER'  'STRIDE_PER_LAYER' };
+				tag = nnvariationalautoencoder2dcnn_tag_list{pointer}; % prop = pointer
 			end
 		end
 		function prop_category = getPropCategory(pointer)
@@ -431,16 +491,9 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 			
 			prop = NNVariationalAutoencoder2DCNN.getPropProp(pointer);
 			
-			switch prop
-				case NNVariationalAutoencoder2DCNN.CHANNELS_PER_LAYER
-					prop_category = NNVariationalAutoencoder2DCNN.CHANNELS_PER_LAYER_CATEGORY;
-				case NNVariationalAutoencoder2DCNN.SIZE_FILTER
-					prop_category = NNVariationalAutoencoder2DCNN.SIZE_FILTER_CATEGORY;
-				case NNVariationalAutoencoder2DCNN.STRIDE_PER_LAYER
-					prop_category = NNVariationalAutoencoder2DCNN.STRIDE_PER_LAYER_CATEGORY;
-				otherwise
-					prop_category = getPropCategory@NNVariationalAutoencoder(prop);
-			end
+			%CET: Computational Efficiency Trick
+			nnvariationalautoencoder2dcnn_category_list = { 1  1  1  3  4  2  2  6  4  3  3  3  3  3  5  6  6  6  9  2  6  3  3  3  3  3  6  6  4  4  6  6  3  3  3 };
+			prop_category = nnvariationalautoencoder2dcnn_category_list{prop};
 		end
 		function prop_format = getPropFormat(pointer)
 			%GETPROPFORMAT returns the format of a property.
@@ -464,16 +517,9 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 			
 			prop = NNVariationalAutoencoder2DCNN.getPropProp(pointer);
 			
-			switch prop
-				case NNVariationalAutoencoder2DCNN.CHANNELS_PER_LAYER
-					prop_format = NNVariationalAutoencoder2DCNN.CHANNELS_PER_LAYER_FORMAT;
-				case NNVariationalAutoencoder2DCNN.SIZE_FILTER
-					prop_format = NNVariationalAutoencoder2DCNN.SIZE_FILTER_FORMAT;
-				case NNVariationalAutoencoder2DCNN.STRIDE_PER_LAYER
-					prop_format = NNVariationalAutoencoder2DCNN.STRIDE_PER_LAYER_FORMAT;
-				otherwise
-					prop_format = getPropFormat@NNVariationalAutoencoder(prop);
-			end
+			%CET: Computational Efficiency Trick
+			nnvariationalautoencoder2dcnn_format_list = { 2  2  2  8  2  2  2  2  8  7  11  11  5  5  17  16  16  1  4  5  16  11  11  12  11  11  2  2  17  17  1  11  12  12  12 };
+			prop_format = nnvariationalautoencoder2dcnn_format_list{prop};
 		end
 		function prop_description = getPropDescription(pointer)
 			%GETPROPDESCRIPTION returns the description of a property.
@@ -497,48 +543,9 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 			
 			prop = NNVariationalAutoencoder2DCNN.getPropProp(pointer);
 			
-			switch prop
-				case NNVariationalAutoencoder2DCNN.CHANNELS_PER_LAYER
-					prop_description = 'CHANNELS_PER_LAYER (parameter, rvector) is the size of the input image.';
-				case NNVariationalAutoencoder2DCNN.SIZE_FILTER
-					prop_description = 'SIZE_FILTER (parameter, rvector) is the size of the input image.';
-				case NNVariationalAutoencoder2DCNN.STRIDE_PER_LAYER
-					prop_description = 'STRIDE_PER_LAYER (parameter, rvector) is the size of the input image.';
-				case NNVariationalAutoencoder2DCNN.ELCLASS
-					prop_description = 'ELCLASS (constant, string) is the class of the combiner of neural networks datasets.';
-				case NNVariationalAutoencoder2DCNN.NAME
-					prop_description = 'NAME (constant, string) is the name of the combiner of neural networks datasets.';
-				case NNVariationalAutoencoder2DCNN.DESCRIPTION
-					prop_description = 'DESCRIPTION (constant, string) is the description of the combiner of neural networks datasets.';
-				case NNVariationalAutoencoder2DCNN.TEMPLATE
-					prop_description = 'TEMPLATE (parameter, item) is the template of the combiner of neural networks datasets.';
-				case NNVariationalAutoencoder2DCNN.ID
-					prop_description = 'ID (data, string) is a few-letter code of the combiner of neural networks datasets.';
-				case NNVariationalAutoencoder2DCNN.LABEL
-					prop_description = 'LABEL (metadata, string) is an extended label of the combiner of neural networks datasets.';
-				case NNVariationalAutoencoder2DCNN.NOTES
-					prop_description = 'NOTES (metadata, string) are some specific notes of the combiner of neural networks datasets.';
-				case NNVariationalAutoencoder2DCNN.D
-					prop_description = 'D (data, item) is the dataset to train the neural network model, and its data point class DP_CLASS defaults to one of the compatible classes within the set of DP_CLASSES.';
-				case NNVariationalAutoencoder2DCNN.DP_CLASSES
-					prop_description = 'DP_CLASSES (parameter, classlist) is the list of compatible data points.';
-				case NNVariationalAutoencoder2DCNN.INPUTS
-					prop_description = 'INPUTS (query, cell) constructs the cell array of the data.';
-				case NNVariationalAutoencoder2DCNN.TARGETS
-					prop_description = 'TARGETS (query, cell) constructs the cell array of the targets.';
-				case NNVariationalAutoencoder2DCNN.SIZE_INPUT
-					prop_description = 'SIZE_INPUT (parameter, rvector) is the size of the input image.';
-				case NNVariationalAutoencoder2DCNN.ITERATION_DIM
-					prop_description = 'ITERATION_DIM (parameter, scalar) is the iteration dimension.';
-				case NNVariationalAutoencoder2DCNN.MINIBATCH_FORMAT_INPUT
-					prop_description = 'MINIBATCH_FORMAT_INPUT (query, string) returns the elbo loss.';
-				case NNVariationalAutoencoder2DCNN.MINIBATCH_FORMAT_TARGET
-					prop_description = 'MINIBATCH_FORMAT_TARGET (query, string) returns the elbo loss.';
-				case NNVariationalAutoencoder2DCNN.TRAIN
-					prop_description = 'TRAIN (query, empty) trains the neural network model with the given dataset.';
-				otherwise
-					prop_description = getPropDescription@NNVariationalAutoencoder(prop);
-			end
+			%CET: Computational Efficiency Trick
+			nnvariationalautoencoder2dcnn_description_list = { 'ELCLASS (constant, string) is the class of the combiner of neural networks datasets.'  'NAME (constant, string) is the name of the combiner of neural networks datasets.'  'DESCRIPTION (constant, string) is the description of the combiner of neural networks datasets.'  'TEMPLATE (parameter, item) is the template of the combiner of neural networks datasets.'  'ID (data, string) is a few-letter code of the combiner of neural networks datasets.'  'LABEL (metadata, string) is an extended label of the combiner of neural networks datasets.'  'NOTES (metadata, string) are some specific notes of the combiner of neural networks datasets.'  'TOSTRING (query, string) returns a string that represents the concrete element.'  'D (data, item) is the dataset to train the neural network model, and its data point class DP_CLASS defaults to one of the compatible classes within the set of DP_CLASSES.'  'DP_CLASSES (parameter, classlist) is the list of compatible data points.'  'EPOCHS (parameter, scalar) is the maximum number of epochs.'  'BATCH (parameter, scalar) is the size of the mini-batch used for each training iteration.'  'SHUFFLE (parameter, option) is an option for data shuffling.'  'SOLVER (parameter, option) is an option for the solver.'  'MODEL (result, net) is a trained neural network model with the given dataset.'  'INPUTS (query, cell) constructs the cell array of the data.'  'TARGETS (query, cell) constructs the cell array of the targets.'  'TRAIN (query, empty) trains the neural network model with the given dataset.'  'VERBOSE (gui, logical) is an indicator to display training progress information.'  'PLOT_TRAINING (metadata, option) determines whether to plot the training progress.'  'PREDICT (query, cell) returns the predictions of the trained neural network for a dataset.'  'LEARN_RATE (parameter, scalar) is the learning rate for optimisation.'  'NUM_LATENT_REP (parameter, scalar) is the number of latent representations (latent dimensions).'  'SIZE_INPUT (parameter, rvector) is the size of the input image.'  'ITERATION_DIM (parameter, scalar) is the iteration dimension.'  'NUM_MBQ_OUTPUT (parameter, scalar) is the number of outputs produced by the minibatchqueue (MBQ).'  'MINIBATCH_FORMAT_INPUT (query, string) returns the elbo loss.'  'MINIBATCH_FORMAT_TARGET (query, string) returns the elbo loss.'  'ENCODER (data, net) is a learnable encoder network (e.g., a dlnetwork) that outputs μ and log σ² and samples z via reparameterisation.'  'DECODER (data, net) is a learnable decoder network (e.g., a dlnetwork) that maps latent samples z back to the input space.'  'MBQ (query, empty) returns a configured minibatchqueue (MBQ) for training on dataset D.'  'LOSS_FN (query, scalar) returns the scalar training loss (negative ELBO), computed as a reconstruction term plus a Kullback–Leibler divergence that regularises q(z|x) towards N(0, I).'  'CHANNELS_PER_LAYER (parameter, rvector) is the size of the input image.'  'SIZE_FILTER (parameter, rvector) is the size of the input image.'  'STRIDE_PER_LAYER (parameter, rvector) is the size of the input image.' };
+			prop_description = nnvariationalautoencoder2dcnn_description_list{prop};
 		end
 		function prop_settings = getPropSettings(pointer)
 			%GETPROPSETTINGS returns the settings of a property.
@@ -562,16 +569,16 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 			
 			prop = NNVariationalAutoencoder2DCNN.getPropProp(pointer);
 			
-			switch prop
-				case NNVariationalAutoencoder2DCNN.CHANNELS_PER_LAYER
-					prop_settings = Format.getFormatSettings(Format.RVECTOR);
-				case NNVariationalAutoencoder2DCNN.SIZE_FILTER
-					prop_settings = Format.getFormatSettings(Format.RVECTOR);
-				case NNVariationalAutoencoder2DCNN.STRIDE_PER_LAYER
-					prop_settings = Format.getFormatSettings(Format.RVECTOR);
-				case NNVariationalAutoencoder2DCNN.TEMPLATE
+			switch prop %CET: Computational Efficiency Trick
+				case 33 % NNVariationalAutoencoder2DCNN.CHANNELS_PER_LAYER
+					prop_settings = Format.getFormatSettings(12);
+				case 34 % NNVariationalAutoencoder2DCNN.SIZE_FILTER
+					prop_settings = Format.getFormatSettings(12);
+				case 35 % NNVariationalAutoencoder2DCNN.STRIDE_PER_LAYER
+					prop_settings = Format.getFormatSettings(12);
+				case 4 % NNVariationalAutoencoder2DCNN.TEMPLATE
 					prop_settings = 'NNVariationalAutoencoder2DCNN';
-				case NNVariationalAutoencoder2DCNN.D
+				case 9 % NNVariationalAutoencoder2DCNN.D
 					prop_settings = 'NNDataset';
 				otherwise
 					prop_settings = getPropSettings@NNVariationalAutoencoder(prop);
@@ -599,38 +606,38 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 			
 			prop = NNVariationalAutoencoder2DCNN.getPropProp(pointer);
 			
-			switch prop
-				case NNVariationalAutoencoder2DCNN.CHANNELS_PER_LAYER
+			switch prop %CET: Computational Efficiency Trick
+				case 33 % NNVariationalAutoencoder2DCNN.CHANNELS_PER_LAYER
 					prop_default = [32 64];
-				case NNVariationalAutoencoder2DCNN.SIZE_FILTER
+				case 34 % NNVariationalAutoencoder2DCNN.SIZE_FILTER
 					prop_default = [3 3];
-				case NNVariationalAutoencoder2DCNN.STRIDE_PER_LAYER
+				case 35 % NNVariationalAutoencoder2DCNN.STRIDE_PER_LAYER
 					prop_default = [2 2];
-				case NNVariationalAutoencoder2DCNN.ELCLASS
+				case 1 % NNVariationalAutoencoder2DCNN.ELCLASS
 					prop_default = 'NNVariationalAutoencoder2DCNN';
-				case NNVariationalAutoencoder2DCNN.NAME
+				case 2 % NNVariationalAutoencoder2DCNN.NAME
 					prop_default = 'Neural Network Variational Autoencoders with 2D CNN';
-				case NNVariationalAutoencoder2DCNN.DESCRIPTION
+				case 3 % NNVariationalAutoencoder2DCNN.DESCRIPTION
 					prop_default = 'A dataset combiner (NNDatasetCombine) takes a list of neural network datasets and combines them into a single dataset. The resulting combined dataset contains all the unique datapoints from the input datasets, and any overlapping datapoints are excluded to ensure data consistency.';
-				case NNVariationalAutoencoder2DCNN.TEMPLATE
-					prop_default = Format.getFormatDefault(Format.ITEM, NNVariationalAutoencoder2DCNN.getPropSettings(prop));
-				case NNVariationalAutoencoder2DCNN.ID
+				case 4 % NNVariationalAutoencoder2DCNN.TEMPLATE
+					prop_default = Format.getFormatDefault(8, NNVariationalAutoencoder2DCNN.getPropSettings(prop));
+				case 5 % NNVariationalAutoencoder2DCNN.ID
 					prop_default = 'NNDatasetCombine ID';
-				case NNVariationalAutoencoder2DCNN.LABEL
+				case 6 % NNVariationalAutoencoder2DCNN.LABEL
 					prop_default = 'NNDatasetCombine label';
-				case NNVariationalAutoencoder2DCNN.NOTES
+				case 7 % NNVariationalAutoencoder2DCNN.NOTES
 					prop_default = 'NNDatasetCombine notes';
-				case NNVariationalAutoencoder2DCNN.D
+				case 9 % NNVariationalAutoencoder2DCNN.D
 					prop_default = NNDataset('DP_CLASS', 'NNDataPoint');
-				case NNVariationalAutoencoder2DCNN.DP_CLASSES
+				case 10 % NNVariationalAutoencoder2DCNN.DP_CLASSES
 					prop_default = {'NNDataPoint' 'NNDataPoint_Image'};
-				case NNVariationalAutoencoder2DCNN.SIZE_INPUT
+				case 24 % NNVariationalAutoencoder2DCNN.SIZE_INPUT
 					prop_default = [28 28 1];
-				case NNVariationalAutoencoder2DCNN.ITERATION_DIM
+				case 25 % NNVariationalAutoencoder2DCNN.ITERATION_DIM
 					prop_default = 4;
-				case NNVariationalAutoencoder2DCNN.MINIBATCH_FORMAT_INPUT
+				case 27 % NNVariationalAutoencoder2DCNN.MINIBATCH_FORMAT_INPUT
 					prop_default = 'SSCB';
-				case NNVariationalAutoencoder2DCNN.MINIBATCH_FORMAT_TARGET
+				case 28 % NNVariationalAutoencoder2DCNN.MINIBATCH_FORMAT_TARGET
 					prop_default = '';
 				otherwise
 					prop_default = getPropDefault@NNVariationalAutoencoder(prop);
@@ -677,15 +684,15 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 			% 
 			% NNVAE.CHECKPROP(POINTER, VALUE) throws an error if VALUE is
 			%  NOT an acceptable value for the format of the property POINTER.
-			%  Error id: €BRAPH2.STR€:NNVariationalAutoencoder2DCNN:€BRAPH2.WRONG_INPUT€
+			%  Error id: BRAPH2:NNVariationalAutoencoder2DCNN:WrongInput
 			% 
 			% Alternative forms to call this method are (POINTER = PROP or TAG):
 			%  NNVAE.CHECKPROP(POINTER, VALUE) throws error if VALUE has not a valid format for PROP of NNVAE.
-			%   Error id: €BRAPH2.STR€:NNVariationalAutoencoder2DCNN:€BRAPH2.WRONG_INPUT€
+			%   Error id: BRAPH2:NNVariationalAutoencoder2DCNN:WrongInput
 			%  Element.CHECKPROP(NNVariationalAutoencoder2DCNN, PROP, VALUE) throws error if VALUE has not a valid format for PROP of NNVariationalAutoencoder2DCNN.
-			%   Error id: €BRAPH2.STR€:NNVariationalAutoencoder2DCNN:€BRAPH2.WRONG_INPUT€
+			%   Error id: BRAPH2:NNVariationalAutoencoder2DCNN:WrongInput
 			%  NNVAE.CHECKPROP(NNVariationalAutoencoder2DCNN, PROP, VALUE) throws error if VALUE has not a valid format for PROP of NNVariationalAutoencoder2DCNN.
-			%   Error id: €BRAPH2.STR€:NNVariationalAutoencoder2DCNN:€BRAPH2.WRONG_INPUT€]
+			%   Error id: BRAPH2:NNVariationalAutoencoder2DCNN:WrongInput]
 			% 
 			% Note that the Element.CHECKPROP(NNVAE) and Element.CHECKPROP('NNVariationalAutoencoder2DCNN')
 			%  are less computationally efficient.
@@ -696,18 +703,18 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 			prop = NNVariationalAutoencoder2DCNN.getPropProp(pointer);
 			
 			switch prop
-				case NNVariationalAutoencoder2DCNN.CHANNELS_PER_LAYER % __NNVariationalAutoencoder2DCNN.CHANNELS_PER_LAYER__
-					check = Format.checkFormat(Format.RVECTOR, value, NNVariationalAutoencoder2DCNN.getPropSettings(prop));
-				case NNVariationalAutoencoder2DCNN.SIZE_FILTER % __NNVariationalAutoencoder2DCNN.SIZE_FILTER__
-					check = Format.checkFormat(Format.RVECTOR, value, NNVariationalAutoencoder2DCNN.getPropSettings(prop));
-				case NNVariationalAutoencoder2DCNN.STRIDE_PER_LAYER % __NNVariationalAutoencoder2DCNN.STRIDE_PER_LAYER__
-					check = Format.checkFormat(Format.RVECTOR, value, NNVariationalAutoencoder2DCNN.getPropSettings(prop));
-				case NNVariationalAutoencoder2DCNN.TEMPLATE % __NNVariationalAutoencoder2DCNN.TEMPLATE__
-					check = Format.checkFormat(Format.ITEM, value, NNVariationalAutoencoder2DCNN.getPropSettings(prop));
-				case NNVariationalAutoencoder2DCNN.D % __NNVariationalAutoencoder2DCNN.D__
-					check = Format.checkFormat(Format.ITEM, value, NNVariationalAutoencoder2DCNN.getPropSettings(prop));
+				case 33 % NNVariationalAutoencoder2DCNN.CHANNELS_PER_LAYER
+					check = Format.checkFormat(12, value, NNVariationalAutoencoder2DCNN.getPropSettings(prop));
+				case 34 % NNVariationalAutoencoder2DCNN.SIZE_FILTER
+					check = Format.checkFormat(12, value, NNVariationalAutoencoder2DCNN.getPropSettings(prop));
+				case 35 % NNVariationalAutoencoder2DCNN.STRIDE_PER_LAYER
+					check = Format.checkFormat(12, value, NNVariationalAutoencoder2DCNN.getPropSettings(prop));
+				case 4 % NNVariationalAutoencoder2DCNN.TEMPLATE
+					check = Format.checkFormat(8, value, NNVariationalAutoencoder2DCNN.getPropSettings(prop));
+				case 9 % NNVariationalAutoencoder2DCNN.D
+					check = Format.checkFormat(8, value, NNVariationalAutoencoder2DCNN.getPropSettings(prop));
 				otherwise
-					if prop <= NNVariationalAutoencoder.getPropNumber()
+					if prop <= 32
 						check = checkProp@NNVariationalAutoencoder(prop, value);
 					end
 			end
@@ -716,8 +723,8 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 				prop_check = check;
 			elseif ~check
 				error( ...
-					[BRAPH2.STR ':NNVariationalAutoencoder2DCNN:' BRAPH2.WRONG_INPUT], ...
-					[BRAPH2.STR ':NNVariationalAutoencoder2DCNN:' BRAPH2.WRONG_INPUT '\n' ...
+					['BRAPH2' ':NNVariationalAutoencoder2DCNN:' 'WrongInput'], ...
+					['BRAPH2' ':NNVariationalAutoencoder2DCNN:' 'WrongInput' '\n' ...
 					'The value ' tostring(value, 100, ' ...') ' is not a valid property ' NNVariationalAutoencoder2DCNN.getPropTag(prop) ' (' NNVariationalAutoencoder2DCNN.getFormatTag(NNVariationalAutoencoder2DCNN.getPropFormat(prop)) ').'] ...
 					)
 			end
@@ -737,7 +744,7 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 			%  checkValue.
 			
 			switch prop
-				case NNVariationalAutoencoder2DCNN.D % __NNVariationalAutoencoder2DCNN.D__
+				case 9 % NNVariationalAutoencoder2DCNN.D
 					if ~isequal(nnvae.get('D').get('DP_DICT').get('LENGTH'), 0)
 					    input_data = cell2mat(nnvae.get('D').get('DP_DICT').get('IT', 1).get('INPUT'));
 					    if isequal(length(size(input_data)), 2) % if only 1 channel
@@ -749,7 +756,7 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 					end
 					
 				otherwise
-					if prop <= NNVariationalAutoencoder.getPropNumber()
+					if prop <= 32
 						postset@NNVariationalAutoencoder(nnvae, prop);
 					end
 			end
@@ -760,19 +767,19 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 			%CALCULATEVALUE calculates the value of a property.
 			%
 			% VALUE = CALCULATEVALUE(EL, PROP) calculates the value of the property
-			%  PROP. It works only with properties with Category.RESULT,
-			%  Category.QUERY, and Category.EVANESCENT. By default this function
+			%  PROP. It works only with properties with 5,
+			%  6, and 7. By default this function
 			%  returns the default value for the prop and should be implemented in the
 			%  subclasses of Element when needed.
 			%
 			% VALUE = CALCULATEVALUE(EL, PROP, VARARGIN) works with properties with
-			%  Category.QUERY.
+			%  6.
 			%
 			% See also getPropDefaultConditioned, conditioning, preset, checkProp,
 			%  postset, postprocessing, checkValue.
 			
 			switch prop
-				case NNVariationalAutoencoder2DCNN.INPUTS % __NNVariationalAutoencoder2DCNN.INPUTS__
+				case 16 % NNVariationalAutoencoder2DCNN.INPUTS
 					% inputs = nn.get('inputs', D) returns a cell array with the
 					%  inputs for all data points in dataset D.
 					if isempty(varargin)
@@ -790,7 +797,7 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 					    value = reshape(cat(3, flat_cells{:}), s1, s2, 1, []);
 					end
 					
-				case NNVariationalAutoencoder2DCNN.TARGETS % __NNVariationalAutoencoder2DCNN.TARGETS__
+				case 17 % NNVariationalAutoencoder2DCNN.TARGETS
 					% targets = nn.get('PREDICT', D) returns a cell array with the
 					%  targets for all data points in dataset D.
 					if isempty(varargin)
@@ -806,7 +813,7 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 					    value = cat(1, flat_cells{:});
 					end
 					
-				case NNVariationalAutoencoder2DCNN.TRAIN % __NNVariationalAutoencoder2DCNN.TRAIN__
+				case 18 % NNVariationalAutoencoder2DCNN.TRAIN
 					% --- Set up ENCODER ---
 					% Retrieve hyperparam
 					channels = nnvae.get('CHANNELS_PER_LAYER');
@@ -881,7 +888,7 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 					value = calculateValue@NNVariationalAutoencoder(nnvae, prop);
 					
 				otherwise
-					if prop <= NNVariationalAutoencoder.getPropNumber()
+					if prop <= 32
 						value = calculateValue@NNVariationalAutoencoder(nnvae, prop, varargin{:});
 					else
 						value = calculateValue@Element(nnvae, prop, varargin{:});
@@ -906,11 +913,11 @@ classdef NNVariationalAutoencoder2DCNN < NNVariationalAutoencoder
 			msg = ['Error while checking ' tostring(nnvae) ' ' nnvae.getPropTag(prop) '.'];
 			
 			switch prop
-				case NNVariationalAutoencoder2DCNN.D % __NNVariationalAutoencoder2DCNN.D__
+				case 9 % NNVariationalAutoencoder2DCNN.D
 					check = ismember(value.get('DP_CLASS'), nnvae.get('DP_CLASSES'));
 					
 				otherwise
-					if prop <= NNVariationalAutoencoder.getPropNumber()
+					if prop <= 32
 						[check, msg] = checkValue@NNVariationalAutoencoder(nnvae, prop, value);
 					end
 			end

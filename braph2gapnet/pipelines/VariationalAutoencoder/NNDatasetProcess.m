@@ -6,6 +6,17 @@ classdef NNDatasetProcess < ConcreteElement
 	%  The resulting neural network dataset contains all the datapoints from the raw data, along with its corresponding labels.
 	%  Instances of this class should not be created. Use one of its subclasses instead.
 	%
+	% The list of NNDatasetProcess properties is:
+	%  <strong>1</strong> <strong>ELCLASS</strong> 	ELCLASS (constant, string) is the class of processing data for a neural networks datasets.
+	%  <strong>2</strong> <strong>NAME</strong> 	NAME (constant, string) is the name of processing data for a neural networks datasets.
+	%  <strong>3</strong> <strong>DESCRIPTION</strong> 	DESCRIPTION (constant, string) is the description of processing data for a neural networks datasets.
+	%  <strong>4</strong> <strong>TEMPLATE</strong> 	TEMPLATE (parameter, item) is the template of processing data for a neural networks datasets.
+	%  <strong>5</strong> <strong>ID</strong> 	ID (data, string) is a few-letter code of processing data for a neural networks datasets.
+	%  <strong>6</strong> <strong>LABEL</strong> 	LABEL (metadata, string) is an extended label of processing data for a neural networks datasets.
+	%  <strong>7</strong> <strong>NOTES</strong> 	NOTES (metadata, string) are some specific notes of processing data for a neural networks datasets.
+	%  <strong>8</strong> <strong>TOSTRING</strong> 	TOSTRING (query, string) returns a string that represents the concrete element.
+	%  <strong>9</strong> <strong>D</strong> 	D (result, item) processes the datapoints using preprocessing steps (e.g., normalization or standariaztion) and constructs a neural network dataset item for training a neural network model.
+	%
 	% NNDatasetProcess methods (constructor):
 	%  NNDatasetProcess - constructor
 	%
@@ -94,13 +105,13 @@ classdef NNDatasetProcess < ConcreteElement
 	%
 	% See also NNDataset, NNDataPoint.
 	%
-	% BUILD BRAPH2 BRAPH2.BUILD class_name 1
+	% BUILD BRAPH2 7 class_name 1
 	
 	properties (Constant) % properties
-		D = ConcreteElement.getPropNumber() + 1;
+		D = 9; %CET: Computational Efficiency Trick
 		D_TAG = 'D';
-		D_CATEGORY = Category.RESULT;
-		D_FORMAT = Format.ITEM;
+		D_CATEGORY = 5;
+		D_FORMAT = 8;
 	end
 	methods % constructor
 		function dtran = NNDatasetProcess(varargin)
@@ -113,6 +124,16 @@ classdef NNDatasetProcess < ConcreteElement
 			% Multiple properties can be initialized at once identifying
 			%  them with either property numbers (PROP) or tags (TAG).
 			%
+			% The list of NNDatasetProcess properties is:
+			%  <strong>1</strong> <strong>ELCLASS</strong> 	ELCLASS (constant, string) is the class of processing data for a neural networks datasets.
+			%  <strong>2</strong> <strong>NAME</strong> 	NAME (constant, string) is the name of processing data for a neural networks datasets.
+			%  <strong>3</strong> <strong>DESCRIPTION</strong> 	DESCRIPTION (constant, string) is the description of processing data for a neural networks datasets.
+			%  <strong>4</strong> <strong>TEMPLATE</strong> 	TEMPLATE (parameter, item) is the template of processing data for a neural networks datasets.
+			%  <strong>5</strong> <strong>ID</strong> 	ID (data, string) is a few-letter code of processing data for a neural networks datasets.
+			%  <strong>6</strong> <strong>LABEL</strong> 	LABEL (metadata, string) is an extended label of processing data for a neural networks datasets.
+			%  <strong>7</strong> <strong>NOTES</strong> 	NOTES (metadata, string) are some specific notes of processing data for a neural networks datasets.
+			%  <strong>8</strong> <strong>TOSTRING</strong> 	TOSTRING (query, string) returns a string that represents the concrete element.
+			%  <strong>9</strong> <strong>D</strong> 	D (result, item) processes the datapoints using preprocessing steps (e.g., normalization or standariaztion) and constructs a neural network dataset item for training a neural network model.
 			%
 			% See also Category, Format.
 			
@@ -165,7 +186,7 @@ classdef NNDatasetProcess < ConcreteElement
 			%
 			% See also subclasses.
 			
-			subclass_list = subclasses('NNDatasetProcess', [], [], true);
+			subclass_list = { 'NNDatasetProcess'  'NNDatasetProcess_MNIST' }; %CET: Computational Efficiency Trick
 		end
 		function prop_list = getProps(category)
 			%GETPROPS returns the property list of processing for a neural network data.
@@ -186,52 +207,28 @@ classdef NNDatasetProcess < ConcreteElement
 			%
 			% See also getPropNumber, Category.
 			
+			%CET: Computational Efficiency Trick
+			
 			if nargin == 0
-				prop_list = [ ...
-					ConcreteElement.getProps() ...
-						NNDatasetProcess.D ...
-						];
+				prop_list = [1 2 3 4 5 6 7 8 9];
 				return
 			end
 			
 			switch category
-				case Category.CONSTANT
-					prop_list = [ ...
-						ConcreteElement.getProps(Category.CONSTANT) ...
-						];
-				case Category.METADATA
-					prop_list = [ ...
-						ConcreteElement.getProps(Category.METADATA) ...
-						];
-				case Category.PARAMETER
-					prop_list = [ ...
-						ConcreteElement.getProps(Category.PARAMETER) ...
-						];
-				case Category.DATA
-					prop_list = [ ...
-						ConcreteElement.getProps(Category.DATA) ...
-						];
-				case Category.RESULT
-					prop_list = [
-						ConcreteElement.getProps(Category.RESULT) ...
-						NNDatasetProcess.D ...
-						];
-				case Category.QUERY
-					prop_list = [ ...
-						ConcreteElement.getProps(Category.QUERY) ...
-						];
-				case Category.EVANESCENT
-					prop_list = [ ...
-						ConcreteElement.getProps(Category.EVANESCENT) ...
-						];
-				case Category.FIGURE
-					prop_list = [ ...
-						ConcreteElement.getProps(Category.FIGURE) ...
-						];
-				case Category.GUI
-					prop_list = [ ...
-						ConcreteElement.getProps(Category.GUI) ...
-						];
+				case 1 % Category.CONSTANT
+					prop_list = [1 2 3];
+				case 2 % Category.METADATA
+					prop_list = [6 7];
+				case 3 % Category.PARAMETER
+					prop_list = 4;
+				case 4 % Category.DATA
+					prop_list = 5;
+				case 5 % Category.RESULT
+					prop_list = 9;
+				case 6 % Category.QUERY
+					prop_list = 8;
+				otherwise
+					prop_list = [];
 			end
 		end
 		function prop_number = getPropNumber(varargin)
@@ -252,7 +249,29 @@ classdef NNDatasetProcess < ConcreteElement
 			%
 			% See also getProps, Category.
 			
-			prop_number = numel(NNDatasetProcess.getProps(varargin{:}));
+			%CET: Computational Efficiency Trick
+			
+			if nargin == 0
+				prop_number = 9;
+				return
+			end
+			
+			switch varargin{1} % category = varargin{1}
+				case 1 % Category.CONSTANT
+					prop_number = 3;
+				case 2 % Category.METADATA
+					prop_number = 2;
+				case 3 % Category.PARAMETER
+					prop_number = 1;
+				case 4 % Category.DATA
+					prop_number = 1;
+				case 5 % Category.RESULT
+					prop_number = 1;
+				case 6 % Category.QUERY
+					prop_number = 1;
+				otherwise
+					prop_number = 0;
+			end
 		end
 		function check_out = existsProp(prop)
 			%EXISTSPROP checks whether property exists in processing for a neural network data/error.
@@ -280,14 +299,14 @@ classdef NNDatasetProcess < ConcreteElement
 			%
 			% See also getProps, existsTag.
 			
-			check = any(prop == NNDatasetProcess.getProps());
+			check = prop >= 1 && prop <= 9 && round(prop) == prop; %CET: Computational Efficiency Trick
 			
 			if nargout == 1
 				check_out = check;
 			elseif ~check
 				error( ...
-					[BRAPH2.STR ':NNDatasetProcess:' BRAPH2.WRONG_INPUT], ...
-					[BRAPH2.STR ':NNDatasetProcess:' BRAPH2.WRONG_INPUT '\n' ...
+					['BRAPH2' ':NNDatasetProcess:' 'WrongInput'], ...
+					['BRAPH2' ':NNDatasetProcess:' 'WrongInput' '\n' ...
 					'The value ' tostring(prop, 100, ' ...') ' is not a valid prop for NNDatasetProcess.'] ...
 					)
 			end
@@ -318,15 +337,14 @@ classdef NNDatasetProcess < ConcreteElement
 			%
 			% See also getProps, existsTag.
 			
-			nndatasetprocess_tag_list = cellfun(@(x) NNDatasetProcess.getPropTag(x), num2cell(NNDatasetProcess.getProps()), 'UniformOutput', false);
-			check = any(strcmp(tag, nndatasetprocess_tag_list));
+			check = any(strcmp(tag, { 'ELCLASS'  'NAME'  'DESCRIPTION'  'TEMPLATE'  'ID'  'LABEL'  'NOTES'  'TOSTRING'  'D' })); %CET: Computational Efficiency Trick
 			
 			if nargout == 1
 				check_out = check;
 			elseif ~check
 				error( ...
-					[BRAPH2.STR ':NNDatasetProcess:' BRAPH2.WRONG_INPUT], ...
-					[BRAPH2.STR ':NNDatasetProcess:' BRAPH2.WRONG_INPUT '\n' ...
+					['BRAPH2' ':NNDatasetProcess:' 'WrongInput'], ...
+					['BRAPH2' ':NNDatasetProcess:' 'WrongInput' '\n' ...
 					'The value ' tag ' is not a valid tag for NNDatasetProcess.'] ...
 					)
 			end
@@ -352,8 +370,7 @@ classdef NNDatasetProcess < ConcreteElement
 			%  getPropSettings, getPropDefault, checkProp.
 			
 			if ischar(pointer)
-				nndatasetprocess_tag_list = cellfun(@(x) NNDatasetProcess.getPropTag(x), num2cell(NNDatasetProcess.getProps()), 'UniformOutput', false);
-				prop = find(strcmp(pointer, nndatasetprocess_tag_list)); % tag = pointer
+				prop = find(strcmp(pointer, { 'ELCLASS'  'NAME'  'DESCRIPTION'  'TEMPLATE'  'ID'  'LABEL'  'NOTES'  'TOSTRING'  'D' })); % tag = pointer %CET: Computational Efficiency Trick
 			else % numeric
 				prop = pointer;
 			end
@@ -381,14 +398,9 @@ classdef NNDatasetProcess < ConcreteElement
 			if ischar(pointer)
 				tag = pointer;
 			else % numeric
-				prop = pointer;
-				
-				switch prop
-					case NNDatasetProcess.D
-						tag = NNDatasetProcess.D_TAG;
-					otherwise
-						tag = getPropTag@ConcreteElement(prop);
-				end
+				%CET: Computational Efficiency Trick
+				nndatasetprocess_tag_list = { 'ELCLASS'  'NAME'  'DESCRIPTION'  'TEMPLATE'  'ID'  'LABEL'  'NOTES'  'TOSTRING'  'D' };
+				tag = nndatasetprocess_tag_list{pointer}; % prop = pointer
 			end
 		end
 		function prop_category = getPropCategory(pointer)
@@ -413,12 +425,9 @@ classdef NNDatasetProcess < ConcreteElement
 			
 			prop = NNDatasetProcess.getPropProp(pointer);
 			
-			switch prop
-				case NNDatasetProcess.D
-					prop_category = NNDatasetProcess.D_CATEGORY;
-				otherwise
-					prop_category = getPropCategory@ConcreteElement(prop);
-			end
+			%CET: Computational Efficiency Trick
+			nndatasetprocess_category_list = { 1  1  1  3  4  2  2  6  5 };
+			prop_category = nndatasetprocess_category_list{prop};
 		end
 		function prop_format = getPropFormat(pointer)
 			%GETPROPFORMAT returns the format of a property.
@@ -442,12 +451,9 @@ classdef NNDatasetProcess < ConcreteElement
 			
 			prop = NNDatasetProcess.getPropProp(pointer);
 			
-			switch prop
-				case NNDatasetProcess.D
-					prop_format = NNDatasetProcess.D_FORMAT;
-				otherwise
-					prop_format = getPropFormat@ConcreteElement(prop);
-			end
+			%CET: Computational Efficiency Trick
+			nndatasetprocess_format_list = { 2  2  2  8  2  2  2  2  8 };
+			prop_format = nndatasetprocess_format_list{prop};
 		end
 		function prop_description = getPropDescription(pointer)
 			%GETPROPDESCRIPTION returns the description of a property.
@@ -471,26 +477,9 @@ classdef NNDatasetProcess < ConcreteElement
 			
 			prop = NNDatasetProcess.getPropProp(pointer);
 			
-			switch prop
-				case NNDatasetProcess.D
-					prop_description = 'D (result, item) processes the datapoints using preprocessing steps (e.g., normalization or standariaztion) and constructs a neural network dataset item for training a neural network model.';
-				case NNDatasetProcess.ELCLASS
-					prop_description = 'ELCLASS (constant, string) is the class of processing data for a neural networks datasets.';
-				case NNDatasetProcess.NAME
-					prop_description = 'NAME (constant, string) is the name of processing data for a neural networks datasets.';
-				case NNDatasetProcess.DESCRIPTION
-					prop_description = 'DESCRIPTION (constant, string) is the description of processing data for a neural networks datasets.';
-				case NNDatasetProcess.TEMPLATE
-					prop_description = 'TEMPLATE (parameter, item) is the template of processing data for a neural networks datasets.';
-				case NNDatasetProcess.ID
-					prop_description = 'ID (data, string) is a few-letter code of processing data for a neural networks datasets.';
-				case NNDatasetProcess.LABEL
-					prop_description = 'LABEL (metadata, string) is an extended label of processing data for a neural networks datasets.';
-				case NNDatasetProcess.NOTES
-					prop_description = 'NOTES (metadata, string) are some specific notes of processing data for a neural networks datasets.';
-				otherwise
-					prop_description = getPropDescription@ConcreteElement(prop);
-			end
+			%CET: Computational Efficiency Trick
+			nndatasetprocess_description_list = { 'ELCLASS (constant, string) is the class of processing data for a neural networks datasets.'  'NAME (constant, string) is the name of processing data for a neural networks datasets.'  'DESCRIPTION (constant, string) is the description of processing data for a neural networks datasets.'  'TEMPLATE (parameter, item) is the template of processing data for a neural networks datasets.'  'ID (data, string) is a few-letter code of processing data for a neural networks datasets.'  'LABEL (metadata, string) is an extended label of processing data for a neural networks datasets.'  'NOTES (metadata, string) are some specific notes of processing data for a neural networks datasets.'  'TOSTRING (query, string) returns a string that represents the concrete element.'  'D (result, item) processes the datapoints using preprocessing steps (e.g., normalization or standariaztion) and constructs a neural network dataset item for training a neural network model.' };
+			prop_description = nndatasetprocess_description_list{prop};
 		end
 		function prop_settings = getPropSettings(pointer)
 			%GETPROPSETTINGS returns the settings of a property.
@@ -514,10 +503,10 @@ classdef NNDatasetProcess < ConcreteElement
 			
 			prop = NNDatasetProcess.getPropProp(pointer);
 			
-			switch prop
-				case NNDatasetProcess.D
+			switch prop %CET: Computational Efficiency Trick
+				case 9 % NNDatasetProcess.D
 					prop_settings = 'NNDataset';
-				case NNDatasetProcess.TEMPLATE
+				case 4 % NNDatasetProcess.TEMPLATE
 					prop_settings = 'NNDatasetProcess';
 				otherwise
 					prop_settings = getPropSettings@ConcreteElement(prop);
@@ -545,22 +534,22 @@ classdef NNDatasetProcess < ConcreteElement
 			
 			prop = NNDatasetProcess.getPropProp(pointer);
 			
-			switch prop
-				case NNDatasetProcess.D
-					prop_default = Format.getFormatDefault(Format.ITEM, NNDatasetProcess.getPropSettings(prop));
-				case NNDatasetProcess.ELCLASS
+			switch prop %CET: Computational Efficiency Trick
+				case 9 % NNDatasetProcess.D
+					prop_default = Format.getFormatDefault(8, NNDatasetProcess.getPropSettings(prop));
+				case 1 % NNDatasetProcess.ELCLASS
 					prop_default = 'NNDatasetProcess';
-				case NNDatasetProcess.NAME
+				case 2 % NNDatasetProcess.NAME
 					prop_default = 'Processing for a Neural Network Dataset';
-				case NNDatasetProcess.DESCRIPTION
+				case 3 % NNDatasetProcess.DESCRIPTION
 					prop_default = 'The processing for a neural network dataset (NNDatasetProcess) processes the raw data into a neural network dataset. The resulting neural network dataset contains all the datapoints from the raw data, along with its corresponding labels. Instances of this class should not be created. Use one of its subclasses instead.';
-				case NNDatasetProcess.TEMPLATE
-					prop_default = Format.getFormatDefault(Format.ITEM, NNDatasetProcess.getPropSettings(prop));
-				case NNDatasetProcess.ID
+				case 4 % NNDatasetProcess.TEMPLATE
+					prop_default = Format.getFormatDefault(8, NNDatasetProcess.getPropSettings(prop));
+				case 5 % NNDatasetProcess.ID
 					prop_default = 'NNDatasetProcess ID';
-				case NNDatasetProcess.LABEL
+				case 6 % NNDatasetProcess.LABEL
 					prop_default = 'NNDatasetProcess label';
-				case NNDatasetProcess.NOTES
+				case 7 % NNDatasetProcess.NOTES
 					prop_default = 'NNDatasetProcess notes';
 				otherwise
 					prop_default = getPropDefault@ConcreteElement(prop);
@@ -607,15 +596,15 @@ classdef NNDatasetProcess < ConcreteElement
 			% 
 			% DTRAN.CHECKPROP(POINTER, VALUE) throws an error if VALUE is
 			%  NOT an acceptable value for the format of the property POINTER.
-			%  Error id: €BRAPH2.STR€:NNDatasetProcess:€BRAPH2.WRONG_INPUT€
+			%  Error id: BRAPH2:NNDatasetProcess:WrongInput
 			% 
 			% Alternative forms to call this method are (POINTER = PROP or TAG):
 			%  DTRAN.CHECKPROP(POINTER, VALUE) throws error if VALUE has not a valid format for PROP of DTRAN.
-			%   Error id: €BRAPH2.STR€:NNDatasetProcess:€BRAPH2.WRONG_INPUT€
+			%   Error id: BRAPH2:NNDatasetProcess:WrongInput
 			%  Element.CHECKPROP(NNDatasetProcess, PROP, VALUE) throws error if VALUE has not a valid format for PROP of NNDatasetProcess.
-			%   Error id: €BRAPH2.STR€:NNDatasetProcess:€BRAPH2.WRONG_INPUT€
+			%   Error id: BRAPH2:NNDatasetProcess:WrongInput
 			%  DTRAN.CHECKPROP(NNDatasetProcess, PROP, VALUE) throws error if VALUE has not a valid format for PROP of NNDatasetProcess.
-			%   Error id: €BRAPH2.STR€:NNDatasetProcess:€BRAPH2.WRONG_INPUT€]
+			%   Error id: BRAPH2:NNDatasetProcess:WrongInput]
 			% 
 			% Note that the Element.CHECKPROP(DTRAN) and Element.CHECKPROP('NNDatasetProcess')
 			%  are less computationally efficient.
@@ -626,12 +615,12 @@ classdef NNDatasetProcess < ConcreteElement
 			prop = NNDatasetProcess.getPropProp(pointer);
 			
 			switch prop
-				case NNDatasetProcess.D % __NNDatasetProcess.D__
-					check = Format.checkFormat(Format.ITEM, value, NNDatasetProcess.getPropSettings(prop));
-				case NNDatasetProcess.TEMPLATE % __NNDatasetProcess.TEMPLATE__
-					check = Format.checkFormat(Format.ITEM, value, NNDatasetProcess.getPropSettings(prop));
+				case 9 % NNDatasetProcess.D
+					check = Format.checkFormat(8, value, NNDatasetProcess.getPropSettings(prop));
+				case 4 % NNDatasetProcess.TEMPLATE
+					check = Format.checkFormat(8, value, NNDatasetProcess.getPropSettings(prop));
 				otherwise
-					if prop <= ConcreteElement.getPropNumber()
+					if prop <= 8
 						check = checkProp@ConcreteElement(prop, value);
 					end
 			end
@@ -640,8 +629,8 @@ classdef NNDatasetProcess < ConcreteElement
 				prop_check = check;
 			elseif ~check
 				error( ...
-					[BRAPH2.STR ':NNDatasetProcess:' BRAPH2.WRONG_INPUT], ...
-					[BRAPH2.STR ':NNDatasetProcess:' BRAPH2.WRONG_INPUT '\n' ...
+					['BRAPH2' ':NNDatasetProcess:' 'WrongInput'], ...
+					['BRAPH2' ':NNDatasetProcess:' 'WrongInput' '\n' ...
 					'The value ' tostring(value, 100, ' ...') ' is not a valid property ' NNDatasetProcess.getPropTag(prop) ' (' NNDatasetProcess.getFormatTag(NNDatasetProcess.getPropFormat(prop)) ').'] ...
 					)
 			end
@@ -652,27 +641,27 @@ classdef NNDatasetProcess < ConcreteElement
 			%CALCULATEVALUE calculates the value of a property.
 			%
 			% VALUE = CALCULATEVALUE(EL, PROP) calculates the value of the property
-			%  PROP. It works only with properties with Category.RESULT,
-			%  Category.QUERY, and Category.EVANESCENT. By default this function
+			%  PROP. It works only with properties with 5,
+			%  6, and 7. By default this function
 			%  returns the default value for the prop and should be implemented in the
 			%  subclasses of Element when needed.
 			%
 			% VALUE = CALCULATEVALUE(EL, PROP, VARARGIN) works with properties with
-			%  Category.QUERY.
+			%  6.
 			%
 			% See also getPropDefaultConditioned, conditioning, preset, checkProp,
 			%  postset, postprocessing, checkValue.
 			
 			switch prop
-				case NNDatasetProcess.D % __NNDatasetProcess.D__
-					rng_settings_ = rng(); rng(dtran.getPropSeed(NNDatasetProcess.D), 'twister')
+				case 9 % NNDatasetProcess.D
+					rng_settings_ = rng(); rng(dtran.getPropSeed(9), 'twister')
 					
 					value = NNDataset();
 					
 					rng(rng_settings_)
 					
 				otherwise
-					if prop <= ConcreteElement.getPropNumber()
+					if prop <= 8
 						value = calculateValue@ConcreteElement(dtran, prop, varargin{:});
 					else
 						value = calculateValue@Element(dtran, prop, varargin{:});
