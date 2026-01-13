@@ -39,9 +39,7 @@ This makes it practical to train on datasets with severe missingness without rel
 </p>
 
 > **Example (GapNet + VAE result)**  
-> This figure shows a real analysis result obtained using **GapNet** together with a **variational autoencoder (VAE)** on a dataset with ~50% missingness.  
-> Each subject has **five scores** (which can be interpreted as, for example, cognitive scores), and the cohort contains **five underlying subgroups** (Groups 1–5).  
-> The **rightmost column** shows the **2D VAE latent space**, where the five subgroups form **five clearly separated sub-clusters**.
+> This figure shows a real analysis result obtained using **GapNet** together with a **variational autoencoder (VAE)** on a dataset with ~50% missingness. Each subject has **five scores** (which can be interpreted as, for example, cognitive scores), and the cohort contains **five underlying subgroups** (Groups 1–5). The **rightmost column** shows the **2D VAE latent space**, where the five subgroups form **five clearly separated sub-clusters**.
 
 ## BRAPH 2 GapNet pipeline and folder structure
 
